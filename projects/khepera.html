@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,6 +17,26 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+
+<!-- Mathematical typography — KaTeX -->
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+/>
+
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+></script>
+
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body);"
+></script>
+
   </head>
 
   <body>
@@ -50,11 +71,11 @@
       <figure class="editorial-figure">
         <img
           src="../assets/images/khepera/Formation triangulaire de robots en laboratoire.png"
-          alt="Experimental mobile robotics platform at PUCV"
+          alt="Illustration of the mobile robotics platform"
         />
 
         <figcaption>
-          <span>FIG. 01 / EXPERIMENTAL PLATFORM</span>
+          <span>FIG. 01 / EXPERIMENTAL PLATFORM — AI ILLUSTRATION</span>
           <span>VALPARAÍSO, CL</span>
         </figcaption>
       </figure>
@@ -85,269 +106,244 @@
 
       <!-- PROJECT NAVIGATION -->
 
-    <nav class="project-navigation" aria-label="Project sections">
-    <a href="#overview">01 Overview</a>
-    <a href="#background">02 Background</a>
-    <a href="#platform">03 Platform</a>
-    <a href="#contributions">04 Contributions</a>
-    <a href="#control">05 Control</a>
-    <a href="#results">06 Results</a>
-    <a href="#conclusion">07 Conclusion</a>
-    </nav>
-      
-<!-- 01 — SCIENTIFIC CONTEXT -->
+      <nav class="project-navigation" aria-label="Project sections">
+        <a href="#overview">01 Overview</a>
+        <a href="#platform">02 Platform</a>
+        <a href="#control">03 Control</a>
+        <a href="#results">04 Results</a>
+        <a href="#conclusion">05 Conclusion</a>
+      </nav>
 
-<section class="editorial-section scientific-context" id="overview">
-    <canvas id="project-margin-animation" aria-hidden="true"></canvas>
-  <div class="editorial-index">
-    <span>01.</span>
-    <p>OVERVIEW</p>
-  </div>
+      <!-- ========================================
+           01 — SCIENTIFIC CONTEXT
+      ========================================= -->
 
-  <div class="editorial-content">
-    <p class="scientific-label">1.1 / SCIENTIFIC CONTEXT</p>
+      <section class="editorial-section scientific-context" id="overview">
+        <canvas id="project-margin-animation" aria-hidden="true"></canvas>
 
-    <h2>From simulation to reality.</h2>
-
-    <!-- INDIVIDUAL AND COLLECTIVE MOTION -->
-
-    <div class="scientific-split">
-      <div class="scientific-text">
-        <h3>From individual autonomy to collective motion.</h3>
-
-        <p>
-          Autonomous mobile robotics traditionally focuses on the
-          ability of a single robot to perceive its environment,
-          make decisions and navigate towards a given objective.
-          Multi-robot systems extend this problem to a group of
-          autonomous agents whose individual actions must contribute
-          to a common task.
-        </p>
-
-        <p>
-          Rather than relying on a single robotic platform,
-          distributing a mission among several robots can offer
-          advantages in terms of spatial coverage, operational
-          flexibility, scalability and fault tolerance. These
-          properties make multi-robot systems particularly relevant
-          to applications such as environmental exploration,
-          search and rescue, industrial logistics and autonomous
-          surveillance.
-        </p>
-
-        <p>
-          However, increasing the number of robots also introduces
-          new challenges. Each agent operates with its own physical
-          constraints, available measurements and control inputs,
-          while its behaviour influences the evolution of the
-          entire system. The central problem is therefore no longer
-          limited to individual navigation, but extends to
-          coordination, information exchange and collective
-          decision-making.
-        </p>
-      </div>
-
-      <figure class="scientific-figure motion-figure">
-        <div class="simulation-panel">
-          <div class="simulation-header">
-            <span>MOTION STUDY / 001</span>
-            <span>CONCEPTUAL MODEL</span>
-          </div>
-
-          <canvas id="collective-motion"></canvas>
-
-          <div class="simulation-controls">
-            <button id="motion-toggle" type="button">
-              Pause
-            </button>
-
-            <label>
-              Speed
-              <input
-                id="motion-speed"
-                type="range"
-                min="0.5"
-                max="2"
-                step="0.1"
-                value="1"
-              />
-            </label>
-          </div>
+        <div class="editorial-index">
+          <span>01.</span>
+          <p>OVERVIEW</p>
         </div>
 
-        <figcaption>
-          FIG. 02 / INDEPENDENT VS COORDINATED MOTION
-        </figcaption>
-      </figure>
-    </div>
+        <div class="editorial-content">
+          <p class="scientific-label">1.1 / SCIENTIFIC CONTEXT</p>
 
-    <!-- FORMATION CONTROL -->
+          <h2>From simulation to reality.</h2>
 
-    <div class="scientific-subsection">
-      <h3>Formation control in multi-robot systems.</h3>
+          <!-- INDIVIDUAL AND COLLECTIVE MOTION -->
 
-      <div class="scientific-columns">
-        <p>
-          Formation control is a particular branch of multi-agent
-          control in which a group of robots is required to establish
-          and maintain a predefined spatial configuration while
-          moving through an environment.
-        </p>
+          <div class="scientific-split">
+            <div class="scientific-text">
+              <h3>From individual autonomy to collective motion.</h3>
 
-        <p>
-          Unlike independent trajectory tracking, where each robot
-          follows its own reference, formation control introduces
-          geometric relationships between agents. The motion of one
-          robot can consequently affect the control objectives of
-          the others.
-        </p>
+              <p>
+                Autonomous mobile robotics traditionally focuses on the
+                ability of a single robot to perceive its environment,
+                make decisions and navigate towards a given objective.
+                Multi-robot systems extend this problem to a group of
+                autonomous agents whose individual actions must contribute
+                to a common task.
+              </p>
 
-        <p>
-          Several approaches can be used to address this problem,
-          including behaviour-based control, virtual structures
-          and leader-follower architectures. In the latter, one
-          robot acts as a reference for the remaining agents,
-          which adjust their motion to maintain desired relative
-          positions.
-        </p>
+              <p>
+                Rather than relying on a single robotic platform,
+                distributing a mission among several robots can offer
+                advantages in terms of spatial coverage, operational
+                flexibility, scalability and fault tolerance. These
+                properties make multi-robot systems particularly relevant
+                to applications such as environmental exploration,
+                search and rescue, industrial logistics and autonomous
+                surveillance.
+              </p>
 
-        <p>
-          This architecture provides a framework for investigating
-          how individual control laws, relative positioning and
-          information exchange can generate coordinated group motion.
-        </p>
-      </div>
+              <p>
+                However, increasing the number of robots also introduces
+                new challenges. Each agent operates with its own physical
+                constraints, available measurements and control inputs,
+                while its behaviour influences the evolution of the
+                entire system. The central problem is therefore no longer
+                limited to individual navigation, but extends to
+                coordination, information exchange and collective
+                decision-making.
+              </p>
+            </div>
 
-      <figure class="scientific-figure">
-        <div class="simulation-panel">
-          <div class="simulation-header">
-            <span>FORMATION STUDY / 002</span>
-            <span>CONTROL ARCHITECTURES</span>
+            <figure class="scientific-figure motion-figure">
+              <div class="simulation-panel">
+                <div class="simulation-header">
+                  <span>MOTION STUDY / 001</span>
+                  <span>CONCEPTUAL MODEL</span>
+                </div>
+
+                <canvas id="collective-motion"></canvas>
+
+                <div class="simulation-controls">
+                  <button id="motion-toggle" type="button">
+                    Pause
+                  </button>
+
+                  <label>
+                    Speed
+                    <input
+                      id="motion-speed"
+                      type="range"
+                      min="0.5"
+                      max="2"
+                      step="0.1"
+                      value="1"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <figcaption>
+                FIG. 02 / INDEPENDENT VS COORDINATED MOTION
+              </figcaption>
+            </figure>
           </div>
 
-          <div class="formation-tabs">
-            <button type="button" data-formation="behaviour">
-              Behaviour-based
-            </button>
+          <!-- FORMATION CONTROL -->
 
-            <button type="button" data-formation="virtual">
-              Virtual structure
-            </button>
+          <div class="scientific-subsection">
+            <h3>Formation control in multi-robot systems.</h3>
 
-            <button
-              type="button"
-              data-formation="leader"
-              class="active"
-            >
-              Leader-follower
-            </button>
+            <div class="scientific-columns">
+              <p>
+                Formation control is a particular branch of multi-agent
+                control in which a group of robots is required to establish
+                and maintain a predefined spatial configuration while
+                moving through an environment.
+              </p>
+
+              <p>
+                Unlike independent trajectory tracking, where each robot
+                follows its own reference, formation control introduces
+                geometric relationships between agents. The motion of one
+                robot can consequently affect the control objectives of
+                the others.
+              </p>
+
+              <p>
+                Several approaches can be used to address this problem,
+                including behaviour-based control, virtual structures
+                and leader-follower architectures. In the latter, one
+                robot acts as a reference for the remaining agents, which
+                adjust their motion to maintain desired relative
+                positions.
+              </p>
+
+              <p>
+                This architecture provides a framework for investigating
+                how individual control laws, relative positioning and
+                information exchange can generate coordinated group motion.
+              </p>
+            </div>
+
+            <figure class="scientific-figure">
+              <div class="simulation-panel">
+                <div class="simulation-header">
+                  <span>FORMATION STUDY / 002</span>
+                  <span>CONTROL ARCHITECTURES</span>
+                </div>
+
+                <div class="formation-tabs">
+                  <button type="button" data-formation="behaviour">
+                    Behaviour-based
+                  </button>
+
+                  <button type="button" data-formation="virtual">
+                    Virtual structure
+                  </button>
+
+                  <button
+                    type="button"
+                    data-formation="leader"
+                    class="active"
+                  >
+                    Leader-follower
+                  </button>
+                </div>
+
+                <canvas id="formation-architectures"></canvas>
+
+                <div class="formation-explanation">
+                  <h4 id="formation-title">Leader-follower</h4>
+
+                  <p id="formation-description">
+                    The leader provides a moving reference. Each follower
+                    adjusts its motion to maintain a desired relative
+                    position.
+                  </p>
+
+                  <span id="formation-note">
+                    APPROACH INVESTIGATED IN THIS PROJECT
+                  </span>
+                </div>
+              </div>
+
+              <figcaption>
+                FIG. 03 / FORMATION CONTROL ARCHITECTURES
+              </figcaption>
+            </figure>
           </div>
 
-          <canvas id="formation-architectures"></canvas>
+          <!-- EXPERIMENTAL VALIDATION -->
 
-          <div class="formation-explanation">
-            <h4 id="formation-title">Leader-follower</h4>
+          <div class="scientific-subsection">
+            <h3>Towards experimental validation.</h3>
 
-            <p id="formation-description">
-              The leader provides a moving reference. Each follower
-              adjusts its motion to maintain a desired relative
-              position.
+            <div class="scientific-columns">
+              <p>
+                Although formation control strategies can be developed
+                and evaluated in simulation, their implementation on
+                physical robots introduces additional engineering
+                challenges. Measurement uncertainties, communication
+                delays, actuator limitations and environmental disturbances
+                can affect the behaviour of the collective system.
+              </p>
+
+              <p>
+                Experimental validation is therefore essential to assess
+                how theoretical control strategies perform under real
+                operating conditions.
+              </p>
+            </div>
+
+            <figure class="scientific-figure">
+              <div class="simulation-panel">
+                <div class="simulation-header">
+                  <span>MODEL VS REALITY / 003</span>
+                  <span>ILLUSTRATIVE DEVIATIONS</span>
+                </div>
+
+                <canvas id="model-reality"></canvas>
+              </div>
+
+              <figcaption>
+                FIG. 04 / CONCEPTUAL ILLUSTRATION — NOT MEASURED DATA
+              </figcaption>
+            </figure>
+
+            <p>
+              Within this context, the research internship conducted at
+              the Artificial Intelligence Laboratory of the Pontificia
+              Universidad Católica de Valparaíso focused on the
+              implementation and experimental investigation of
+              leader-follower formation control strategies using a
+              group of three Khepera IV mobile robots.
             </p>
 
-            <span id="formation-note">
-              APPROACH INVESTIGATED IN THIS PROJECT
-            </span>
+            <p class="scientific-conclusion">
+              The project lies at the intersection of automatic control,
+              embedded software, distributed robotic systems and
+              experimental robotics, with the objective of connecting
+              theoretical coordination strategies to their physical
+              implementation.
+            </p>
           </div>
         </div>
-
-        <figcaption>
-          FIG. 03 / FORMATION CONTROL ARCHITECTURES
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- EXPERIMENTAL VALIDATION -->
-
-    <div class="scientific-subsection">
-      <h3>Towards experimental validation.</h3>
-
-      <div class="scientific-columns">
-        <p>
-          Although formation control strategies can be developed
-          and evaluated in simulation, their implementation on
-          physical robots introduces additional engineering
-          challenges. Measurement uncertainties, communication
-          delays, actuator limitations and environmental disturbances
-          can affect the behaviour of the collective system.
-        </p>
-
-        <p>
-          Experimental validation is therefore essential to assess
-          how theoretical control strategies perform under real
-          operating conditions.
-        </p>
-      </div>
-
-      <figure class="scientific-figure">
-        <div class="simulation-panel">
-          <div class="simulation-header">
-            <span>MODEL VS REALITY / 003</span>
-            <span>ILLUSTRATIVE DEVIATIONS</span>
-          </div>
-
-          <canvas id="model-reality"></canvas>
-        </div>
-
-        <figcaption>
-          FIG. 04 / CONCEPTUAL ILLUSTRATION — NOT MEASURED DATA
-        </figcaption>
-      </figure>
-
-      <div class="experimental-comparison">
-        <figure class="scientific-figure">
-          <img
-            src="../assets/images/khepera/simu_adapt.PNG"
-            alt="Multi-robot simulation environment in CoppeliaSim"
-            loading="lazy"
-          />
-
-          <figcaption>
-            FIG. 05A / SIMULATION — COPPELIASIM
-          </figcaption>
-        </figure>
-
-        <figure class="scientific-figure">
-          <img
-            src="../assets/images/khepera/Pla.jpg"
-            alt="Physical Khepera IV experimental platform at PUCV"
-            loading="lazy"
-          />
-
-          <figcaption>
-            FIG. 05B / PHYSICAL PLATFORM — PUCV
-          </figcaption>
-        </figure>
-      </div>
-
-      <p>
-        Within this context, the research internship conducted at
-        the Artificial Intelligence Laboratory of the Pontificia
-        Universidad Católica de Valparaíso focused on the
-        implementation and experimental investigation of
-        leader-follower formation control strategies using a
-        group of three Khepera IV mobile robots.
-      </p>
-
-      <p class="scientific-conclusion">
-        The project lies at the intersection of automatic control,
-        embedded software, distributed robotic systems and
-        experimental robotics, with the objective of connecting
-        theoretical coordination strategies to their physical
-        implementation.
-      </p>
-    </div>
-  </div>
-</section>
+      </section>
 
       <!-- PROJECT IN NUMBERS -->
 
@@ -367,84 +363,2161 @@
           <span>Shared formation</span>
         </div>
       </section>
-      <!-- RESEARCH BACKGROUND -->
 
-<section class="editorial-section" id="background">
-  <div class="editorial-index">
-    <span>02.</span>
-    <p>RESEARCH BACKGROUND</p>
+      <!-- ========================================
+           02 — EXPERIMENTAL PLATFORM
+      ========================================= -->
+
+      <section class="editorial-section" id="platform">
+        <div class="editorial-index">
+          <span>02.</span>
+          <p>EXPERIMENTAL PLATFORM</p>
+        </div>
+
+        <div class="editorial-content platform-content">
+          <h2>From perception to embedded control.</h2>
+
+          <p class="lead-paragraph">
+            A complete experimental framework combining mobile robotics,
+            computer vision, network communication and embedded control.
+          </p>
+
+          <p>
+            Developed at the Artificial Intelligence Laboratory of the
+            Pontificia Universidad Católica de Valparaíso, the platform
+            provides an environment for implementing and evaluating
+            mobile robot control strategies on physical robotic agents.
+          </p>
+
+          <!-- SYSTEM ARCHITECTURE -->
+
+          <figure class="platform-figure">
+            <div class="architecture-panel">
+              <div class="panel-header">
+                <span>SYSTEM ARCHITECTURE</span>
+                <span>01 / DATA FLOW</span>
+              </div>
+
+              <svg
+                class="architecture-svg"
+                viewBox="0 0 760 420"
+                role="img"
+                aria-label="Experimental platform architecture"
+              >
+                <defs>
+                  <pattern
+                    id="platform-grid"
+                    width="25"
+                    height="25"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M25 0H0V25"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-opacity=".06"
+                    />
+                  </pattern>
+
+                  <marker
+                    id="platform-arrow"
+                    markerWidth="7"
+                    markerHeight="7"
+                    refX="6"
+                    refY="3"
+                    orient="auto"
+                  >
+                    <path d="M0 0L6 3L0 6Z" fill="#d33c41" />
+                  </marker>
+                </defs>
+
+                <rect
+                  width="760"
+                  height="420"
+                  fill="url(#platform-grid)"
+                />
+
+                <!-- CAMERA -->
+
+                <g class="architecture-node">
+                  <rect x="25" y="35" width="190" height="100" />
+
+                  <text x="120" y="60" class="node-index">
+                    01 / ACQUISITION
+                  </text>
+
+                  <text x="120" y="89" class="node-title">
+                    PS3 Eye
+                  </text>
+
+                  <text x="120" y="110" class="node-description">
+                    Overhead USB camera
+                  </text>
+                </g>
+
+                <!-- SWISTRACK -->
+
+                <g class="architecture-node">
+                  <rect x="285" y="35" width="190" height="100" />
+
+                  <text x="380" y="60" class="node-index">
+                    02 / PERCEPTION
+                  </text>
+
+                  <text x="380" y="89" class="node-title">
+                    SwisTrack
+                  </text>
+
+                  <text x="380" y="110" class="node-description">
+                    Global pose estimation
+                  </text>
+                </g>
+
+                <!-- MONITOR MODULE -->
+
+                <g class="architecture-node">
+                  <rect x="545" y="35" width="190" height="100" />
+
+                  <text x="640" y="60" class="node-index">
+                    03 / SUPERVISION
+                  </text>
+
+                  <text x="640" y="89" class="node-title">
+                    EjsS / Java
+                  </text>
+
+                  <text x="640" y="110" class="node-description">
+                    Monitor Module
+                  </text>
+                </g>
+
+                <!-- COMMUNICATION -->
+
+                <g class="architecture-connections">
+                  <path d="M215 85H280" />
+                  <path d="M475 85H540" />
+                  <path d="M640 135V205H380V245" />
+                  <path d="M380 205H120V245" />
+                  <path d="M640 205V245" />
+                </g>
+
+                <g class="architecture-labels">
+                  <text x="250" y="75">USB</text>
+                  <text x="510" y="75">TCP</text>
+                  <text x="510" y="150">PORT 30001</text>
+                  <text x="380" y="190">
+                    TCP/IP · WIRELESS NETWORK
+                  </text>
+                </g>
+
+                <!-- ROBOT 01 -->
+
+                <g
+                  class="architecture-robot"
+                  transform="translate(120 290)"
+                >
+                  <circle r="35" class="robot-leader" />
+                  <circle r="18" />
+
+                  <path d="M-23 -17V17M23 -17V17M0 -18V-31" />
+
+                  <text y="57">LEADER</text>
+
+                  <text y="74" class="node-description">
+                    Embedded Linux / C
+                  </text>
+                </g>
+
+                <!-- ROBOT 02 -->
+
+                <g
+                  class="architecture-robot"
+                  transform="translate(380 290)"
+                >
+                  <circle r="35" />
+                  <circle r="18" />
+
+                  <path d="M-23 -17V17M23 -17V17M0 -18V-31" />
+
+                  <text y="57">FOLLOWER 01</text>
+
+                  <text y="74" class="node-description">
+                    Embedded Linux / C
+                  </text>
+                </g>
+
+                <!-- ROBOT 03 -->
+
+                <g
+                  class="architecture-robot"
+                  transform="translate(640 290)"
+                >
+                  <circle r="35" />
+                  <circle r="18" />
+
+                  <path d="M-23 -17V17M23 -17V17M0 -18V-31" />
+
+                  <text y="57">FOLLOWER 02</text>
+
+                  <text y="74" class="node-description">
+                    Embedded Linux / C
+                  </text>
+                </g>
+
+                <!-- OPTICAL FEEDBACK -->
+
+                <path
+                  class="architecture-feedback"
+                  d="M640 375V395H12V85H25"
+                />
+
+                <text x="380" y="387" class="feedback-label">
+                  PHYSICAL MOTION / OPTICAL FEEDBACK
+                </text>
+              </svg>
+            </div>
+
+            <figcaption>
+              FIG. 06 / HARDWARE AND SOFTWARE ARCHITECTURE
+            </figcaption>
+          </figure>
+
+          <!-- KHEPERA IV -->
+
+          <div class="platform-subsection">
+            <span class="platform-kicker">HARDWARE / 01</span>
+
+            <h3>Khepera IV — Mobile robotic agents.</h3>
+
+            <div class="platform-split">
+              <div>
+                <p>
+                  The experimental environment consists of three Khepera IV
+                  differential-drive mobile robots operating within a shared
+                  arena.
+                </p>
+
+                <p>
+                  Each robot integrates an embedded Linux operating system,
+                  independently controlled DC motors, proximity sensors,
+                  inertial sensors and Wi-Fi connectivity.
+                </p>
+
+                <p>
+                  Control algorithms are developed in C, cross-compiled
+                  for the embedded processor and executed directly on
+                  the robotic agents.
+                </p>
+              </div>
+
+              <figure class="platform-figure">
+                <img
+                  src="../assets/images/khepera/Robot blanc à capteurs, vues multiples.png"
+                  alt="Khepera IV mobile robot"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <figcaption>
+                  FIG. 07 / KHEPERA IV MOBILE ROBOT
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="platform-specs">
+              <div>
+                <strong>08</strong>
+                <span>Infrared proximity sensors</span>
+              </div>
+
+              <div>
+                <strong>05</strong>
+                <span>Ultrasonic sensors</span>
+              </div>
+
+              <div>
+                <strong>02</strong>
+                <span>DC motors</span>
+              </div>
+            </div>
+
+            
+<div class="lab-layout">
+  <figure class="platform-figure">
+    <img
+      class="platform-lab-photo"
+      src="../assets/images/khepera/Pla.jpg"
+      alt="Experimental arena at PUCV"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <figcaption>
+      FIG. 08 / EXPERIMENTAL ARENA — PUCV
+    </figcaption>
+  </figure>
+
+  <div class="lab-details">
+    <span class="platform-kicker">
+      EXPERIMENTAL SETUP
+    </span>
+
+    <h3>Inside the laboratory.</h3>
+
+    <div class="lab-detail">
+      <span>01</span>
+      <div>
+        <h4>Overhead camera</h4>
+        <p>Global position and orientation tracking.</p>
+      </div>
+    </div>
+
+    <div class="lab-detail">
+      <span>02</span>
+      <div>
+        <h4>Experimental arena</h4>
+        <p>Shared environment for multi-agent experiments.</p>
+      </div>
+    </div>
+
+    <div class="lab-detail">
+      <span>03</span>
+      <div>
+        <h4>Mobile agents</h4>
+        <p>Three Khepera IV robots running embedded controllers.</p>
+      </div>
+    </div>
+
+    <div class="lab-detail">
+      <span>04</span>
+      <div>
+        <h4>Workstation</h4>
+        <p>Vision processing and system supervision.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+          </div>
+
+          <!-- SWISTRACK -->
+
+          <div class="platform-subsection">
+            <span class="platform-kicker">PERCEPTION / 02</span>
+
+            <h3>SwisTrack — Indoor positioning system.</h3>
+
+            <p>
+              The platform relies on an external positioning system based
+              on computer vision to estimate the global position and
+              orientation of each robot.
+            </p>
+
+            <p>
+              SwisTrack is an open-source tracking software originally
+              developed at EPFL for robotic and biological research.
+              Its modular image-processing architecture enables multiple
+              mobile agents to be identified and tracked simultaneously.
+            </p>
+
+            <p>
+              An overhead PS3 Eye USB camera captures the experimental
+              arena and transmits images to an Ubuntu workstation.
+              Circular markers placed on the robots enable individual
+              identification and orientation estimation.
+            </p>
+
+            <!-- INTERACTIVE VISION PIPELINE -->
+
+            <figure class="platform-figure">
+              <div class="vision-panel" id="vision-pipeline">
+                <div class="panel-header">
+                  <span>SWISTRACK / VISION PIPELINE</span>
+                  <span id="vision-counter">01 / 06</span>
+                </div>
+
+                <canvas
+                  id="vision-canvas"
+                  width="800"
+                  height="420"
+                  aria-label="Illustrative SwisTrack image-processing pipeline"
+                ></canvas>
+
+                <div class="vision-controls">
+                  <button
+                    id="vision-prev"
+                    type="button"
+                    aria-label="Previous stage"
+                  >
+                    ←
+                  </button>
+
+                  <input
+                    id="vision-slider"
+                    type="range"
+                    min="0"
+                    max="5"
+                    step="1"
+                    value="0"
+                    aria-label="Image processing stage"
+                  />
+
+                  <button
+                    id="vision-next"
+                    type="button"
+                    aria-label="Next stage"
+                  >
+                    →
+                  </button>
+                </div>
+
+                <div class="vision-description" aria-live="polite">
+                  <h4 id="vision-title">Image acquisition</h4>
+
+                  <p id="vision-text">
+                    The overhead camera captures the experimental arena.
+                  </p>
+                </div>
+              </div>
+
+              <figcaption>
+                FIG. 09 / CONCEPTUAL VISION PIPELINE — INTERACTIVE
+              </figcaption>
+            </figure>
+
+            <p>
+              A camera calibration file establishes the transformation
+              between image coordinates and physical coordinates within
+              the experimental arena.
+            </p>
+
+            
+<p>
+  Each robot is represented by a planar pose vector.
+  The index i identifies the corresponding robot,
+  while xᵢ and yᵢ define its position within the global
+  reference frame and θᵢ describes its angular orientation.
+</p>
+
+<figure class="platform-figure">
+  <div class="architecture-panel">
+    <div class="panel-header">
+      <span>GLOBAL LOCALIZATION</span>
+      <span>PLANAR POSE</span>
+    </div>
+
+    <svg
+      class="architecture-svg pose-diagram"
+      viewBox="0 0 760 300"
+      role="img"
+      aria-label="Global robot pose and orientation"
+    >
+      <defs>
+        <pattern
+          id="pose-grid"
+          width="25"
+          height="25"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M25 0H0V25"
+            fill="none"
+            stroke="#ffffff"
+            stroke-opacity=".06"
+          />
+        </pattern>
+
+        <marker
+          id="pose-arrow"
+          markerWidth="7"
+          markerHeight="7"
+          refX="6"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0 0L6 3L0 6Z" fill="#e34346" />
+        </marker>
+      </defs>
+
+      <rect
+        width="760"
+        height="300"
+        fill="url(#pose-grid)"
+      />
+
+      <!-- GLOBAL REFERENCE FRAME -->
+
+      <g fill="none" stroke="#dddddd">
+        <path d="M65 240V35M65 240H365" />
+        <path d="M60 43L65 35L70 43" />
+        <path d="M357 235L365 240L357 245" />
+      </g>
+
+      <!-- POSITION PROJECTIONS -->
+
+      <g
+        fill="none"
+        stroke="#888888"
+        stroke-dasharray="5 5"
+      >
+        <path d="M65 112H245V240" />
+        <path d="M245 112H340" />
+      </g>
+
+      <!-- MOBILE ROBOT -->
+
+      <g transform="translate(245 112) rotate(-35)">
+        <circle
+          r="31"
+          fill="#27292b"
+          stroke="#dddddd"
+          stroke-width="1.5"
+        />
+
+        <rect
+          x="-16"
+          y="-32"
+          width="32"
+          height="9"
+          rx="2"
+          fill="#dddddd"
+        />
+
+        <rect
+          x="-16"
+          y="23"
+          width="32"
+          height="9"
+          rx="2"
+          fill="#dddddd"
+        />
+
+        <circle
+          r="15"
+          fill="none"
+          stroke="#888888"
+        />
+
+        <path
+          d="M0 0H82"
+          stroke="#e34346"
+          stroke-width="2"
+          marker-end="url(#pose-arrow)"
+        />
+      </g>
+
+      <!-- ANGULAR ORIENTATION -->
+
+      <path
+        d="M294 112A49 49 0 0 0 285 84"
+        stroke="#e34346"
+        fill="none"
+        stroke-width="1.5"
+      />
+
+      <circle
+        cx="245"
+        cy="112"
+        r="3"
+        fill="#e34346"
+      />
+
+      <!-- COORDINATE LABELS -->
+
+      <g fill="#dddddd" font-size="14">
+        <text x="48" y="30">Y</text>
+        <text x="375" y="245">X</text>
+        <text x="48" y="258">O</text>
+        <text x="145" y="258">xᵢ</text>
+        <text x="39" y="180">yᵢ</text>
+
+        <text x="302" y="96" fill="#e34346">
+          θᵢ
+        </text>
+      </g>
+
+      <!-- VECTOR DESCRIPTION -->
+
+<!-- VECTOR DESCRIPTION -->
+
+<g
+  class="pose-vector-description"
+  fill="#dddddd"
+>
+  <text x="445" y="65" font-size="25">
+    qᵢ = (xᵢ, yᵢ, θᵢ)
+  </text>
+
+  <text x="445" y="115" font-size="14">
+    xᵢ — Global X position
+  </text>
+
+  <text x="445" y="150" font-size="14">
+    yᵢ — Global Y position
+  </text>
+
+  <text x="445" y="185" font-size="14">
+    θᵢ — Robot orientation (rad)
+  </text>
+
+  <text
+    x="445"
+    y="230"
+    font-size="11"
+    fill="#e34346"
+  >
+    POSITION + HEADING
+  </text>
+</g>
+    </svg>
   </div>
 
-  <div class="editorial-content">
-    <h2>Building on previous research.</h2>
+  <figcaption>
+    CONCEPTUAL REPRESENTATION / GLOBAL ROBOT POSE
+  </figcaption>
+</figure>
+
+<p>
+  Each acquisition cycle generates an NMEA-style data
+  frame containing the measurements associated with
+  the detected robots. These frames are transmitted
+  through a TCP/IP server operating on port 30001.
+</p>
+
+<!-- INTERACTIVE FRAME DECODER -->
+
+<figure class="platform-figure">
+  <div
+    class="platform-terminal frame-decoder"
+    id="frame-decoder"
+  >
+    <div class="panel-header">
+      <span>SWISTRACK / FRAME DECODER</span>
+      <span>TCP 30001</span>
+    </div>
+
+    <pre><code>$STEP_START
+$FRAMENUMBER,94262</code></pre>
+
+    <div class="frame-fields">
+      <span class="frame-message-type">
+        $PARTICLE,
+      </span>
+
+      <button
+        type="button"
+        data-frame-title="Robot identifier"
+        data-frame-description="Unique identifier associated with the tracked robotic agent."
+        aria-pressed="false"
+      >
+        1
+      </button>
+
+      <button
+        type="button"
+        data-frame-title="Image X coordinate"
+        data-frame-description="Horizontal position of the detected robot in the camera image, expressed in pixels."
+        aria-pressed="false"
+      >
+        365.324
+      </button>
+
+      <button
+        type="button"
+        data-frame-title="Image Y coordinate"
+        data-frame-description="Vertical position of the detected robot in the camera image, expressed in pixels."
+        aria-pressed="false"
+      >
+        221.498
+      </button>
+
+      <button
+        type="button"
+        data-frame-title="Angular orientation"
+        data-frame-description="Raw angular orientation expressed in radians. A value of 1.850 rad corresponds to approximately 106 degrees in the tracking convention."
+        aria-pressed="true"
+      >
+        1.850
+      </button>
+
+      <button
+        type="button"
+        data-frame-title="World X coordinate"
+        data-frame-description="Calibrated X position within the physical experimental arena, expressed in centimetres."
+        aria-pressed="false"
+      >
+        14.266
+      </button>
+
+      <button
+        type="button"
+        data-frame-title="World Y coordinate"
+        data-frame-description="Calibrated Y position within the physical experimental arena, expressed in centimetres."
+        aria-pressed="false"
+      >
+        2.069
+      </button>
+    </div>
+
+    <pre><code>$STEP_STOP</code></pre>
+
+    <div class="frame-detail" aria-live="polite">
+      <span class="frame-detail-label">
+        SELECTED FIELD
+      </span>
+
+      <h4 id="frame-field-title">
+        Angular orientation
+      </h4>
+
+      <p id="frame-field-description">
+        Raw angular orientation expressed in radians.
+        A value of 1.850 rad corresponds to approximately
+        106 degrees in the tracking convention.
+      </p>
+    </div>
+
+    <div class="frame-instruction">
+      SELECT A FIELD TO EXPLORE ITS CONTENT
+    </div>
   </div>
-</section>
 
-<!-- EXPERIMENTAL PLATFORM -->
+  <figcaption>
+    FIG. 10 / ILLUSTRATIVE SWISTRACK FRAME —
+    INTERACTIVE DECODER
+  </figcaption>
+</figure>
 
-<section class="editorial-section" id="platform">
-  <div class="editorial-index">
-    <span>03.</span>
-    <p>EXPERIMENTAL PLATFORM</p>
+<div class="frame-legend">
+  <div>
+    <code>$STEP_START</code>
+    <span>Beginning of the acquisition frame.</span>
   </div>
 
-  <div class="editorial-content">
-    <h2>Inside the robotic system.</h2>
-  </div>
-</section>
-
-<!-- PERSONAL CONTRIBUTIONS -->
-
-<section class="editorial-section" id="contributions">
-  <div class="editorial-index">
-    <span>04.</span>
-    <p>PERSONAL CONTRIBUTIONS</p>
+  <div>
+    <code>$FRAMENUMBER</code>
+    <span>Unique acquisition frame number.</span>
   </div>
 
-  <div class="editorial-content">
-    <h2>Making the system work.</h2>
+  <div>
+    <code>$PARTICLE</code>
+    <span>Measurements associated with a detected robot.</span>
   </div>
-</section>
 
-<!-- CONTROL STRATEGIES -->
+  <div>
+    <code>$STEP_STOP</code>
+    <span>End of the acquisition frame.</span>
+  </div>
+</div>
+
+<p>
+  A single frame can contain several particle records,
+  one for each detected robot. The Monitor Module parses
+  these measurements and distributes the relevant
+  positioning information to the embedded controllers.
+</p>
+
+</div>
+
+          <!-- EJSS -->
+
+          <div class="platform-subsection">
+            <span class="platform-kicker">SUPERVISION / 03</span>
+
+            <h3>EjsS — Supervision and data distribution.</h3>
+
+            <p>
+              The Monitor Module is a Java-based application developed
+              using Easy Java Simulations (EjsS). It acts as an intermediary
+              between the operator, the external positioning system and
+              the embedded robotic controllers.
+            </p>
+
+            <p>
+              The application receives and parses SwisTrack messages,
+              associates measurements with individual robot identifiers
+              and provides a graphical interface for monitoring the
+              experimental environment and defining control objectives.
+            </p>
+
+            <p>
+              Positioning information and control references are packaged
+              into data buffers and transmitted to the corresponding
+              robots through TCP/IP connections over the local wireless
+              network.
+            </p>
+
+            <figure class="platform-figure">
+              <img
+                src="../assets/images/khepera/Interface de supervision Java_EjsS en tons crème.png"
+                alt="Original EjsS Monitor Module interface"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <figcaption>
+                FIG. 11 / JAVA-BASED MONITORING INTERFACE
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- EMBEDDED CONTROL -->
+
+          <div class="platform-subsection">
+            <span class="platform-kicker">CONTROL / 04</span>
+
+            <h3>Closing the feedback loop.</h3>
+
+            <p>
+              Rather than computing all motion commands on the central
+              workstation, the platform executes control algorithms
+              directly on the robots.
+            </p>
+
+            <p>
+              Each embedded controller processes positioning measurements
+              and control references, combines them with local sensor
+              measurements when required, and computes the velocities
+              of the two driving wheels.
+            </p>
+
+            <div class="platform-feedback-loop">
+              <div>Perception</div>
+              <span>→</span>
+              <div>Communication</div>
+              <span>→</span>
+              <div>Controller</div>
+              <span>→</span>
+              <div>Motion</div>
+            </div>
+
+            <div class="platform-return">
+              <span>← POSITION FEEDBACK</span>
+            </div>
+
+            <p>
+              The resulting motion is observed by the overhead camera,
+              providing updated measurements for the next control iteration.
+              This architecture combines centralized localization and data
+              distribution with decentralized control execution.
+            </p>
+          </div>
+
+          
+          <!-- SCIENTIFIC REFERENCES -->
+
+          <div class="platform-reference">
+            <span class="platform-kicker">SCIENTIFIC REFERENCES</span>
+
+            <p>
+              Peralta Hormazábal, E. A. (2016).
+              <em>Modelado, control y simulación en robótica móvil.</em>
+            </p>
+
+            <p>
+              Farias et al. (2019).
+              <a
+                href="https://doi.org/10.1109/ACCESS.2019.2913916"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Development of an Easy-to-Use Multi-Agent Platform
+                for Teaching Mobile Robotics ↗
+              </a>
+              — IEEE Access.
+            </p>
+          </div>
+        </div>
+      </section>
+
+     
+<!-- ========================================
+     03 — CONTROL STRATEGIES
+========================================= -->
 
 <section class="editorial-section" id="control">
   <div class="editorial-index">
-    <span>05.</span>
+    <span>03.</span>
     <p>CONTROL STRATEGIES</p>
   </div>
 
   <div class="editorial-content">
-    <h2>Engineering collective motion.</h2>
+    <h2>From autonomy to coordination.</h2>
+
+    <p class="lead-paragraph">
+      From individual position control to collective
+      coordination, the control architecture progressively
+      extends the navigation capabilities of a single
+      mobile robot to a multi-agent robotic system.
+    </p>
+
+    <!-- INDIVIDUAL POSITION CONTROL -->
+
+    <div class="platform-subsection">
+      <span class="platform-kicker">
+        POSITION CONTROL / 01
+      </span>
+
+      <h3>From position error to motion.</h3>
+
+      <p>
+        Before addressing the formation control problem,
+        each robotic agent must be able to autonomously
+        reach a given target position.
+      </p>
+
+      <p>
+        The position controller used throughout this
+        project is based on Villela's approach. The
+        navigation problem is expressed through the
+        distance between the robot and its target,
+        together with the angular error between its
+        current heading and the desired direction.
+      </p>
+
+      <!-- INTERACTIVE POSITION GEOMETRY -->
+
+      <figure class="platform-figure">
+        <div class="control-panel">
+          <div class="panel-header">
+            <span>POSITION CONTROL / VILLELA</span>
+            <span>INTERACTIVE GEOMETRY</span>
+          </div>
+
+          
+<div class="villela-theory-layout">
+  <div class="villela-geometry">
+    <canvas
+      id="villela-canvas"
+      width="800"
+      height="440"
+      aria-label="Interactive position control geometry"
+    ></canvas>
   </div>
+
+  <div class="villela-theory">
+    <div class="villela-theory-item">
+      <span>DISTANCE ERROR</span>
+
+      <math display="block">
+        <mi>d</mi>
+        <mo>=</mo>
+        <msqrt>
+          <msup>
+            <mrow><mi>Δ</mi><mi>x</mi></mrow>
+            <mn>2</mn>
+          </msup>
+          <mo>+</mo>
+          <msup>
+            <mrow><mi>Δ</mi><mi>y</mi></mrow>
+            <mn>2</mn>
+          </msup>
+        </msqrt>
+      </math>
+    </div>
+
+    <div class="villela-theory-item">
+      <span>TARGET DIRECTION</span>
+
+      <math display="block">
+        <mi>α</mi>
+        <mo>=</mo>
+        <mi mathvariant="normal">atan2</mi>
+        <mo>(</mo>
+        <mi>Δ</mi><mi>y</mi>
+        <mo>,</mo>
+        <mi>Δ</mi><mi>x</mi>
+        <mo>)</mo>
+      </math>
+    </div>
+
+    <div class="villela-theory-item">
+      <span>HEADING ERROR</span>
+
+      <math display="block">
+        <msub><mi>θ</mi><mi>e</mi></msub>
+        <mo>=</mo>
+        <mi>α</mi>
+        <mo>−</mo>
+        <mi>θ</mi>
+      </math>
+    </div>
+
+    <div class="villela-notation">
+      <math display="block">
+        <mi>Δ</mi><mi>x</mi>
+        <mo>=</mo>
+        <msub><mi>x</mi><mi>P</mi></msub>
+        <mo>−</mo>
+        <msub><mi>x</mi><mi>C</mi></msub>
+      </math>
+
+      <math display="block">
+        <mi>Δ</mi><mi>y</mi>
+        <mo>=</mo>
+        <msub><mi>y</mi><mi>P</mi></msub>
+        <mo>−</mo>
+        <msub><mi>y</mi><mi>C</mi></msub>
+      </math>
+    </div>
+  </div>
+</div>
+
+
+          <div class="control-readouts">
+            <div>
+              <span>DISTANCE / d</span>
+              <strong id="villela-distance">—</strong>
+            </div>
+
+            <div>
+              <span>TARGET ANGLE / α</span>
+              <strong id="villela-alpha">—</strong>
+            </div>
+
+            <div>
+              <span>HEADING ERROR / θe</span>
+              <strong id="villela-error">—</strong>
+            </div>
+          </div>
+
+          <div class="control-interactions">
+            <label class="control-slider">
+              <span>
+                Robot orientation
+                <output id="villela-heading-value">
+                  20°
+                </output>
+              </span>
+
+              <input
+                id="villela-heading"
+                type="range"
+                min="-180"
+                max="180"
+                value="20"
+                step="1"
+              />
+            </label>
+
+            <button
+              class="control-button"
+              id="villela-reset"
+              type="button"
+            >
+              Reset geometry
+            </button>
+          </div>
+
+          <div class="control-panel-note">
+            DRAG THE TARGET TO EXPLORE THE POSITION ERROR
+          </div>
+        </div>
+
+        <figcaption>
+          FIG. 12 / POSITION CONTROL GEOMETRY —
+          INTERACTIVE
+        </figcaption>
+      </figure>
+
+      <p>
+        Let C denote the current position of the robot
+        and P its desired target. The distance d and
+        the target direction α are calculated from
+        their Cartesian coordinates.
+      </p>
+
+
+
+<!-- VILLELA CONTROL LAW -->
+
+<div class="villela-law">
+
+  <div class="villela-law-header">
+    <span>VILLELA CONTROL LAW</span>
+    <span>POSITION CONTROL</span>
+  </div>
+
+  <div class="villela-law-grid">
+
+    <!-- LINEAR VELOCITY -->
+
+    <div class="villela-law-item">
+
+      <h4>Linear velocity.</h4>
+
+      <div class="villela-equation">
+        \[
+        v =
+        \begin{cases}
+        \dfrac{v_{\max}}{K_r}d, & d \leq K_r \\[6pt]
+        v_{\max}, & d > K_r
+        \end{cases}
+        \]
+      </div>
+
+      <svg
+        class="villela-law-graph"
+        viewBox="0 0 300 150"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Linear velocity as a function of distance"
+      >
+
+        <!-- Axes -->
+
+        <path
+          d="M40 12 V120 H285"
+          fill="none"
+          stroke="#aaa"
+          stroke-width="1"
+        />
+
+        <!-- Reference lines -->
+
+        <path
+          d="M40 32 H160 V120"
+          fill="none"
+          stroke="#aaa"
+          stroke-dasharray="4 4"
+        />
+
+        <!-- Control law -->
+
+        <path
+          d="M40 120 L160 32 H280"
+          fill="none"
+          stroke="#b82025"
+          stroke-width="2"
+        />
+
+        <g class="villela-graph-label">
+
+          <text x="26" y="12">v</text>
+
+          <text x="283" y="139">d</text>
+
+          <text x="5" y="36">
+            v<tspan baseline-shift="sub"
+              font-size="9">max</tspan>
+          </text>
+
+          <text x="152" y="139">
+            K<tspan baseline-shift="sub"
+              font-size="9">r</tspan>
+          </text>
+
+          <text x="28" y="136">0</text>
+
+        </g>
+
+      </svg>
+
+      <p>
+        The robot progressively reduces its linear
+        velocity as it approaches its target,
+        with saturation at the maximum velocity.
+      </p>
+
+    </div>
+
+    <!-- ANGULAR VELOCITY -->
+
+    <div class="villela-law-item">
+
+      <h4>Angular velocity.</h4>
+
+      <div class="villela-equation">
+        \[
+        \omega =
+        \omega_{\max}\sin(\theta_e)
+        \]
+      </div>
+
+      <svg
+        class="villela-law-graph"
+        viewBox="0 0 300 150"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Angular velocity as a function of orientation error"
+      >
+
+        <!-- Axes -->
+
+        <path
+          d="M15 75 H285 M150 8 V142"
+          fill="none"
+          stroke="#aaa"
+          stroke-width="1"
+        />
+
+        <!-- Reference lines -->
+
+        <path
+          d="M85 130 H150 M150 20 H215"
+          fill="none"
+          stroke="#aaa"
+          stroke-dasharray="4 4"
+        />
+
+        <!-- Sinusoidal control law -->
+
+        <path
+          d="M20 75
+             C42 104 63 130 85 130
+             S128 104 150 75
+             S193 20 215 20
+             S258 46 280 75"
+          fill="none"
+          stroke="#b82025"
+          stroke-width="2"
+        />
+
+        <g class="villela-graph-label">
+
+          <text x="13" y="65">−π</text>
+          <text x="275" y="65">π</text>
+          <text x="138" y="90">0</text>
+          <text x="282" y="94">θₑ</text>
+
+          <text x="157" y="15">ω</text>
+
+          <text x="158" y="35">
+            ω<tspan baseline-shift="sub"
+              font-size="9">max</tspan>
+          </text>
+
+          <text x="157" y="130">
+            −ω<tspan baseline-shift="sub"
+              font-size="9">max</tspan>
+          </text>
+
+        </g>
+
+      </svg>
+
+      <p>
+        A nonlinear angular velocity command
+        corrects the robot's orientation error
+        according to the sine of the heading error.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- PROPORTIONAL GAIN -->
+
+  <div class="villela-gain">
+
+    <div class="villela-gain-equation">
+
+      <span>POSITION CONTROL GAIN</span>
+
+      \[
+      K_p = \frac{v_{\max}}{K_r}
+      \]
+
+    </div>
+
+    <p>
+      The deceleration radius \(K_r\) defines the
+      distance below which the linear velocity
+      becomes proportional to the position error.
+    </p>
+
+  </div>
+
+</div>
+
+
+      <p>
+        At each control iteration, these quantities
+        are updated using the measured robot pose.
+        The control objective is to reduce both the
+        distance and orientation errors by generating
+        appropriate linear and angular velocity commands.
+      </p>
+
+      <!-- CLOSED-LOOP CONTROL DIAGRAM -->
+
+
+<figure class="platform-figure">
+  <div class="architecture-panel">
+    <div class="panel-header"><span>CONTROL ARCHITECTURE</span><span>CLOSED-LOOP SYSTEM</span></div>
+    <svg class="architecture-svg" viewBox="0 0 760 260" role="img" aria-label="Closed-loop position control">
+      <defs><marker id="villela-loop-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e34346"/></marker></defs>
+      <g fill="#27292b" stroke="#555">
+        <rect x="18" y="88" width="120" height="62"/><rect x="176" y="88" width="120" height="62"/><rect x="334" y="88" width="120" height="62" fill="#352426" stroke="#e34346"/><rect x="492" y="88" width="90" height="62"/><rect x="620" y="88" width="130" height="62"/>
+      </g>
+      <g fill="#ddd" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">
+        <text x="78" y="113">Target</text><text x="78" y="133" font-size="10">xP, yP</text>
+        <text x="236" y="113">Error</text><text x="236" y="133" font-size="10">d, θe</text>
+        <text x="394" y="113" fill="#e34346">Villela</text><text x="394" y="133" font-size="10">Control law</text>
+        <text x="537" y="113">Motion</text><text x="537" y="133" font-size="10">v, ω</text>
+        <text x="685" y="113">Khepera IV</text><text x="685" y="133" font-size="10">Mobile robot</text>
+        <text x="460" y="224" font-size="10" fill="#999">MEASURED ROBOT POSE — x, y, θ</text>
+      </g>
+      <g fill="none" stroke="#e34346" stroke-width="1.5" marker-end="url(#villela-loop-arrow)"><path d="M138 119H172"/><path d="M296 119H330"/><path d="M454 119H488"/><path d="M582 119H616"/><path d="M685 150V205H236V154" stroke-dasharray="5 5"/></g>
+    </svg>
+  </div>
+  <figcaption>FIG. 13 / CLOSED-LOOP POSITION CONTROL</figcaption>
+</figure>
+
+
+      <p>
+        The controller was implemented in C and
+        executed directly on the embedded processor
+        of each Khepera IV. Positioning measurements
+        received through the Monitor Module provide
+        the feedback required for closed-loop navigation.
+      </p>
+    </div>
+
+    <!-- FORMATION CONTROL -->
+
+    <div class="platform-subsection">
+      <span class="platform-kicker">
+        FORMATION CONTROL / 02
+      </span>
+
+      <h3>Building a moving geometric reference.</h3>
+
+     
+<p>
+  The experimental system extends individual position
+  control to three Khepera IV robots through a
+  leader-follower architecture. While the leader
+  navigates independently, each follower derives
+  its position reference from the leader's pose.
+</p>
+
+<!-- FORMATION APPROACHES COMPARISON -->
+
+<div class="formation-comparison">
+
+  <!-- INITIAL APPROACH -->
+
+  <div class="formation-comparison-item">
+
+    <svg
+      class="formation-comparison-svg"
+      viewBox="0 0 360 260"
+      role="img"
+      aria-label="Two followers pursuing a common target"
+    >
+      <defs>
+        <marker
+          id="shared-target-arrow"
+          markerWidth="7"
+          markerHeight="7"
+          refX="6"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0 0 L6 3 L0 6"
+            fill="#b82025" />
+        </marker>
+      </defs>
+
+      <!-- Common target area -->
+
+      <circle
+        cx="180" cy="65" r="44"
+        fill="#b82025"
+        opacity="0.05"
+      />
+
+      <!-- Navigation directions -->
+
+      <g
+        stroke="#b82025"
+        stroke-width="1.5"
+        stroke-dasharray="5 5"
+        fill="none"
+        marker-end="url(#shared-target-arrow)"
+      >
+        <path d="M102 171 L160 92" />
+        <path d="M258 171 L200 92" />
+      </g>
+
+      <!-- Leader -->
+
+      <g transform="translate(180 65) rotate(-90)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#b82025" stroke-width="1.8" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H36 L29 -4 M36 0 L29 4"
+          fill="none" stroke="#b82025"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Follower 01 -->
+
+      <g transform="translate(85 195) rotate(-54)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#444" stroke-width="1.5" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H34 L27 -4 M34 0 L27 4"
+          fill="none" stroke="#555"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Follower 02 -->
+
+      <g transform="translate(275 195) rotate(-126)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#444" stroke-width="1.5" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H34 L27 -4 M34 0 L27 4"
+          fill="none" stroke="#555"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Labels -->
+
+      <g
+        font-family="IBM Plex Mono, monospace"
+        font-size="10"
+        text-anchor="middle"
+      >
+        <text x="180" y="15" fill="#b82025">
+          LEADER
+        </text>
+
+        <text x="180" y="127" fill="#b82025">
+          COMMON TARGET
+        </text>
+
+        <text x="85" y="240" fill="#777">
+          FOLLOWER 01
+        </text>
+
+        <text x="275" y="240" fill="#777">
+          FOLLOWER 02
+        </text>
+      </g>
+    </svg>
+
+    <span class="formation-comparison-label">
+      INITIAL APPROACH
+    </span>
+
+    <h4>One shared target.</h4>
+
+    <p>
+      Both followers pursue the instantaneous position
+      of the leader, generating interference between
+      agents attempting to reach the same location.
+    </p>
+
+  </div>
+
+  <!-- IMPROVED FORMATION APPROACH -->
+
+  <div class="formation-comparison-item">
+
+    <svg
+      class="formation-comparison-svg"
+      viewBox="0 0 360 260"
+      role="img"
+      aria-label="Two followers tracking distinct virtual targets"
+    >
+      <defs>
+        <marker
+          id="virtual-target-arrow"
+          markerWidth="7"
+          markerHeight="7"
+          refX="6"
+          refY="3"
+          orient="auto"
+        >
+          <path d="M0 0 L6 3 L0 6"
+            fill="#b82025" />
+        </marker>
+      </defs>
+
+      <!-- Desired triangular formation -->
+
+      <path
+        d="M180 65 L85 145 L275 145 Z"
+        stroke="#b82025"
+        stroke-width="1.5"
+        stroke-dasharray="5 5"
+        fill="#b82025"
+        fill-opacity="0.025"
+      />
+
+      <!-- Virtual target 01 -->
+
+      <g transform="translate(85 145)">
+        <circle
+          r="20"
+          stroke="#b82025"
+          stroke-dasharray="4 4"
+          fill="#f7f6f2"
+        />
+
+        <path
+          d="M-7 0 H7 M0 -7 V7"
+          stroke="#b82025"
+          stroke-width="1.5"
+        />
+      </g>
+
+      <!-- Virtual target 02 -->
+
+      <g transform="translate(275 145)">
+        <circle
+          r="20"
+          stroke="#b82025"
+          stroke-dasharray="4 4"
+          fill="#f7f6f2"
+        />
+
+        <path
+          d="M-7 0 H7 M0 -7 V7"
+          stroke="#b82025"
+          stroke-width="1.5"
+        />
+      </g>
+
+      <!-- Navigation directions -->
+
+      <g
+        stroke="#b82025"
+        stroke-width="1.5"
+        stroke-dasharray="4 4"
+        fill="none"
+        marker-end="url(#virtual-target-arrow)"
+      >
+        <path d="M85 179 V167" />
+        <path d="M275 179 V167" />
+      </g>
+
+      <!-- Leader -->
+
+      <g transform="translate(180 65) rotate(-90)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#b82025" stroke-width="1.8" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H36 L29 -4 M36 0 L29 4"
+          fill="none" stroke="#b82025"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Follower 01 -->
+
+      <g transform="translate(85 207) rotate(-90)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#444" stroke-width="1.5" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H24 L18 -4 M24 0 L18 4"
+          fill="none" stroke="#555"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Follower 02 -->
+
+      <g transform="translate(275 207) rotate(-90)">
+        <circle r="26" fill="#f7f6f2"
+          stroke="#444" stroke-width="1.5" />
+        <circle r="12" fill="none" stroke="#aaa" />
+
+        <rect x="-14" y="-28" width="28" height="6"
+          rx="1" fill="#555" />
+        <rect x="-14" y="22" width="28" height="6"
+          rx="1" fill="#555" />
+
+        <path d="M0 0 H24 L18 -4 M24 0 L18 4"
+          fill="none" stroke="#555"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- Labels -->
+
+      <g
+        font-family="IBM Plex Mono, monospace"
+        font-size="10"
+        text-anchor="middle"
+      >
+        <text x="180" y="15" fill="#b82025">
+          LEADER
+        </text>
+
+        <text x="45" y="148" fill="#b82025">
+          P1
+        </text>
+
+        <text x="315" y="148" fill="#b82025">
+          P2
+        </text>
+
+        <text x="180" y="130" fill="#b82025">
+          VIRTUAL TARGETS
+        </text>
+
+        <text x="85" y="249" fill="#777">
+          FOLLOWER 01
+        </text>
+
+        <text x="275" y="249" fill="#777">
+          FOLLOWER 02
+        </text>
+      </g>
+    </svg>
+
+    <span class="formation-comparison-label">
+      FORMATION APPROACH
+    </span>
+
+    <h4>Two distinct references.</h4>
+
+    <p>
+      Dedicated virtual targets are introduced to
+      provide independent position references and
+      establish a predefined triangular formation.
+    </p>
+
+  </div>
+
+</div>
+
+<!-- FORMATION GEOMETRY INTRODUCTION -->
+
+<h4>Defining the formation geometry.</h4>
+
+<p>
+  Each virtual target is defined by a longitudinal
+  offset u and a lateral offset v in the leader's
+  local reference frame.
+</p>
+
+     
+<!-- INTERACTIVE FORMATION GEOMETRY -->
+
+<figure class="platform-figure">
+  <div class="control-panel">
+    <div class="panel-header">
+      <span>FORMATION GEOMETRY</span>
+      <span>LEADER-FOLLOWER</span>
+    </div>
+
+    <canvas
+      id="formation-geometry-canvas"
+      width="800"
+      height="480"
+      aria-label="Interactive triangular formation geometry"
+    ></canvas>
+
+    <div class="control-readouts">
+      <div>
+        <span>LEADER HEADING</span>
+        <strong id="formation-angle-value">
+          25°
+        </strong>
+      </div>
+
+      <div>
+        <span>LONGITUDINAL OFFSET</span>
+        <strong id="formation-u-value">
+          25 cm
+        </strong>
+      </div>
+
+      <div>
+        <span>LATERAL OFFSET</span>
+        <strong id="formation-v-value">
+          15 cm
+        </strong>
+      </div>
+    </div>
+
+    <div class="control-interactions formation-parameters">
+      <label class="control-slider">
+        <span>Leader orientation</span>
+
+        <input
+          id="formation-angle"
+          type="range"
+          min="-180"
+          max="180"
+          step="1"
+          value="25"
+        />
+      </label>
+
+      <label class="control-slider">
+        <span>Longitudinal offset</span>
+
+        <input
+          id="formation-u"
+          type="range"
+          min="15"
+          max="35"
+          step="1"
+          value="25"
+        />
+      </label>
+
+      <label class="control-slider">
+        <span>Lateral offset</span>
+
+        <input
+          id="formation-v"
+          type="range"
+          min="10"
+          max="25"
+          step="1"
+          value="15"
+        />
+      </label>
+    </div>
+
+    <div class="control-panel-note">
+      ADJUST THE LEADER HEADING AND FORMATION OFFSETS
+    </div>
+  </div>
+
+  <figcaption>
+    FIG. 14 / GEOMETRIC CONSTRUCTION OF THE
+    TRIANGULAR FORMATION — INTERACTIVE
+  </figcaption>
+</figure>
+
+<!-- FORMATION THEORY — TWO-COLUMN LAYOUT -->
+
+<div class="formation-theory-layout">
+
+  <!-- LEFT COLUMN — EXPLANATION -->
+
+  <div class="formation-theory-text">
+    <h4>From local to global coordinates.</h4>
+
+    <p>
+      The desired formation offsets are expressed in
+      the leader's local reference frame. They are
+      rotated according to its current heading and
+      translated into the global coordinate system.
+    </p>
+
+    <p>
+      Each follower continuously updates its virtual
+      target and applies the individual position
+      controller to track this moving reference.
+    </p>
+  </div>
+
+  <!-- RIGHT COLUMN — EQUATIONS -->
+
+  <div class="formation-theory-equations">
+
+    <!-- ROTATION MATRIX -->
+
+    <div class="control-math">
+      <span class="control-math-label">
+        ROTATION MATRIX
+      </span>
+
+      <div class="control-math-expression">
+        <span>R(θ<sub>L</sub>) =</span>
+
+        <div class="control-matrix">
+          <span>cos θ<sub>L</sub></span>
+          <span>−sin θ<sub>L</sub></span>
+          <span>sin θ<sub>L</sub></span>
+          <span>cos θ<sub>L</sub></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOLLOWER POSITION REFERENCE -->
+
+    <div class="control-math">
+      <span class="control-math-label">
+        FOLLOWER POSITION REFERENCE
+      </span>
+
+      <div class="control-math-expression">
+        <div class="control-matrix control-vector">
+          <span>x<sub>i,ref</sub></span>
+          <span>y<sub>i,ref</sub></span>
+        </div>
+
+        <span>=</span>
+
+        <div class="control-matrix control-vector">
+          <span>x<sub>L</sub></span>
+          <span>y<sub>L</sub></span>
+        </div>
+
+        <span>+ R(θ<sub>L</sub>)</span>
+
+        <div class="control-matrix control-vector">
+          <span>u<sub>i,off</sub></span>
+          <span>v<sub>i,off</sub></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- COOPERATIVE CONTROL -->
+
+
+<div class="platform-subsection">
+
+  <span class="platform-kicker">
+    COOPERATIVE CONTROL / 03
+  </span>
+
+  <h3>When the leader adapts.</h3>
+
+  <p>
+    In the previous formation control strategy, the
+    leader follows its navigation objective independently
+    of the followers' behaviour, regardless of their
+    ability to maintain the desired configuration.
+  </p>
+
+  <p>
+    To improve collective coordination, a cooperative
+    feedback mechanism was introduced, allowing the
+    leader to adjust its linear velocity according to
+    the formation errors of both followers.
+  </p>
+
+  <!-- COOPERATIVE CONTROL THEORY -->
+
+  <h4>A new velocity control law.</h4>
+
+  <p>
+    The original position controller is extended
+    with a corrective term proportional to the
+    sum of the followers' position errors.
+  </p>
+
+  <!-- INTERACTIVE COOPERATIVE CONTROL -->
+
+  <figure class="platform-figure">
+
+  <div class="control-panel cooperative-panel">
+
+    <div class="panel-header">
+      <span>03 / COOPERATIVE CONTROL</span>
+      <span>INTERACTIVE MODEL</span>
+    </div>
+
+    <!-- CONTROL LAW -->
+
+    <div class="cooperative-equation">
+
+      \[
+      v_L =
+      \underbrace{K_p d_L}_{\text{Navigation}}
+      -
+      \underbrace{
+        \color{#e34346}{K_f(e_1+e_2)}
+      }_{\text{Formation feedback}}
+      \]
+
+    </div>
+
+    <!-- SIMULATION AND PARAMETERS -->
+
+    <div class="cooperative-layout">
+
+      <div class="cooperative-visual">
+
+        <canvas
+          id="cooperative-canvas"
+          width="400"
+          height="350"
+          aria-label="Interactive cooperative formation control"
+        ></canvas>
+
+      </div>
+
+      <div class="cooperative-controls">
+
+        <span class="cooperative-control-label">
+          FORMATION ERRORS
+        </span>
+
+        <!-- FOLLOWER 01 -->
+
+        <label class="cooperative-slider">
+
+          <div class="cooperative-slider-heading">
+
+            <span>Follower 01</span>
+
+            <strong id="cooperative-e1-value">
+              8 cm
+            </strong>
+
+          </div>
+
+          <input
+            id="cooperative-e1"
+            type="range"
+            min="0"
+            max="15"
+            step="1"
+            value="8"
+          />
+
+        </label>
+
+        <!-- FOLLOWER 02 -->
+
+        <label class="cooperative-slider">
+
+          <div class="cooperative-slider-heading">
+
+            <span>Follower 02</span>
+
+            <strong id="cooperative-e2-value">
+              4 cm
+            </strong>
+
+          </div>
+
+          <input
+            id="cooperative-e2"
+            type="range"
+            min="0"
+            max="15"
+            step="1"
+            value="4"
+          />
+
+        </label>
+
+        <!-- SECONDARY VELOCITY INDICATOR -->
+
+        <div class="cooperative-velocity">
+
+          <span class="cooperative-control-label">
+            LEADER VELOCITY
+          </span>
+
+          <div class="cooperative-velocity-row">
+
+            <div class="cooperative-velocity-track">
+
+              <div
+                id="cooperative-velocity-fill"
+                class="cooperative-velocity-fill"
+              ></div>
+
+            </div>
+
+            <span id="cooperative-velocity-value">
+              70%
+            </span>
+
+          </div>
+
+          <p>
+            Increasing formation errors reduces
+            the leader's velocity.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LEGEND -->
+
+    <div class="cooperative-legend">
+
+      <span>
+        <i class="coop-legend-robot"></i>
+        Robot
+      </span>
+
+      <span>
+        <i class="coop-legend-target"></i>
+        Virtual target
+      </span>
+
+      <span>
+        <i class="coop-legend-formation"></i>
+        Desired formation
+      </span>
+
+    </div>
+
+  </div>
+
+  <figcaption>
+    FIG. 15 / COOPERATIVE FORMATION CONTROL —
+    INTERACTIVE CONCEPTUAL MODEL
+  </figcaption>
+
+</figure>
+
+  <!-- CONTROL LAW INTERPRETATION -->
+
+  <p>
+    As the followers deviate from their desired
+    positions, the cooperative term reduces the
+    leader's linear velocity, giving the robotic
+    agents additional time to recover the formation.
+    When both position errors vanish, the original
+    velocity command is recovered.
+  </p>
+
+  <p>
+    The cooperative gain K<sub>f</sub> introduces
+    a trade-off between navigation performance and
+    formation cohesion, allowing the leader to adapt
+    its behaviour to the capabilities of the group.
+  </p>
+
+  <!-- EMBEDDED IMPLEMENTATION -->
+
+  <div class="cooperative-implementation">
+
+    <h4>From theory to embedded implementation.</h4>
+
+    <p>
+      Independent control execution and asynchronous
+      measurement processing introduced discrepancies
+      in the formation errors computed by the robotic
+      agents. Two adjustments were implemented to
+      improve control consistency.
+    </p>
+
+    <div class="cooperative-implementation-grid">
+
+      <!-- FOLLOWER CONTROLLER -->
+
+      <div class="cooperative-implementation-item">
+
+        <span class="cooperative-implementation-label">
+          01 / FOLLOWER CONTROLLER
+        </span>
+
+        <h4>Conditional target updates.</h4>
+
+        <p>
+          Virtual targets are updated when leader
+          translation is detected, preventing
+          stationary rotations from continuously
+          modifying the followers' objectives.
+        </p>
+
+      </div>
+
+      <!-- LEADER CONTROLLER -->
+
+      <div class="cooperative-implementation-item">
+
+        <span class="cooperative-implementation-label">
+          02 / LEADER CONTROLLER
+        </span>
+
+        <h4>Consistent error estimation.</h4>
+
+        <p>
+          Formation errors are updated conditionally
+          to maintain consistency with the followers'
+          latest valid target positions.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TRANSITION TO OBSTACLE AVOIDANCE -->
+
+  <p>
+    While cooperative feedback addresses formation
+    coordination, it does not explicitly account for
+    obstacles in the environment. An additional
+    reactive control strategy is therefore required.
+  </p>
+
+</div>
+
+
+
+
+<!-- OBSTACLE AVOIDANCE — TO BE ADDED -->
+
+</div>
 </section>
 
-<!-- EXPERIMENTAL RESULTS -->
 
-<section class="editorial-section" id="results">
-  <div class="editorial-index">
-    <span>06.</span>
-    <p>EXPERIMENTAL RESULTS</p>
-  </div>
+      <!-- ========================================
+           05 — EXPERIMENTAL RESULTS
+      ========================================= -->
 
-  <div class="editorial-content">
-    <h2>Beyond the simulation.</h2>
-  </div>
-</section>
+      <section class="editorial-section" id="results">
+        <div class="editorial-index">
+          <span>05.</span>
+          <p>EXPERIMENTAL RESULTS</p>
+        </div>
 
-<!-- CONCLUSION -->
+        <div class="editorial-content">
+          <h2>Beyond the simulation.</h2>
+        </div>
+      </section>
 
-<section class="editorial-section" id="conclusion">
-  <div class="editorial-index">
-    <span>07.</span>
-    <p>CONCLUSION</p>
-  </div>
+      <!-- ========================================
+           06 — CONCLUSION
+      ========================================= -->
 
-  <div class="editorial-content">
-    <h2>Lessons from the laboratory.</h2>
-  </div>
-</section>
+      <section class="editorial-section" id="conclusion">
+        <div class="editorial-index">
+          <span>06.</span>
+          <p>CONCLUSION</p>
+        </div>
+
+        <div class="editorial-content">
+          <h2>Lessons from the laboratory.</h2>
+        </div>
+      </section>
     </main>
+
+    <!-- FOOTER -->
 
     <footer class="site-footer container">
       <span>© 2026 AURÉLIEN ALLAM</span>
@@ -454,3 +2527,5 @@
     <script src="khepera.js"></script>
   </body>
 </html>
+
+
