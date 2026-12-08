@@ -21,11 +21,16 @@
     <!-- NAVIGATION -->
 
     <header class="site-header container">
-      <a class="logo" href="index.html"> A. ALLAM<span>.</span> </a>
+      <a class="logo"> A. ALLAM<span>.</span> </a>
 
       <nav>
         <a href="#work">Work</a>
         <a href="#about">About</a>
+        <a href="https://www.linkedin.com/in/aureallam"
+     target="_blank"
+     rel="noopener noreferrer">
+    LinkedIn ↗
+  </a>
         <a href="https://github.com/aureallam" target="_blank" rel="noopener">
           GitHub ↗
         </a>
@@ -61,7 +66,7 @@
         Explore my work ↘
         </a>
 
-        <p class="annotation">ROBOTICS / CONTROL / R&D</p>
+        <p class="annotation">ROBOTICS / CONTROL / MECHATRONICS / R&D</p>
     </div>
     </section>
 
@@ -70,7 +75,7 @@
       <section id="work" class="work-section">
         <div class="section-heading">
           <span>01 / SELECTED WORK</span>
-          <span>2025 — CHILE</span>
+          <span>2025</span>
         </div>
         <div class="projects-gallery">
             <canvas id="projects-animation" aria-hidden="true"></canvas>
@@ -104,7 +109,7 @@
     </a>
 
     <div class="image-caption">
-      <span>Formation control / AI-generated illustration</span>
+      <span>Formation control</span>
       <span>VALPARAÍSO, CL</span>
     </div>
   </div>
@@ -132,21 +137,141 @@
 </div>
       </section>
 
-      <!-- ABOUT -->
+    <!-- ========================================
+     02 — ABOUT
+======================================== -->
 
-      <section id="about" class="about-section">
-        <div class="section-heading">
-          <span>02 / ABOUT</span>
+<section class="about-section" id="about">
+    <div class="about-index">02 / ABOUT</div>
+
+    <h2 class="about-title">
+        Behind the projects<span>.</span>
+    </h2>
+
+    <div class="about-layout">
+        <div class="about-description">
+            <p>
+                I'm an engineering graduate specialized in
+                control and mechatronics, driven by an interest
+                in autonomous robotics and the challenges of
+                bringing theoretical models into the physical world.
+            </p>
+
+            <p>
+                My academic and international experiences have
+                shaped an experimental approach to engineering,
+                combining software development, systems integration
+                and hands-on validation on real platforms.
+            </p>
+
+            <div class="about-red-mark"></div>
+        </div>
+        
+        <div class="about-focus">
+            <span class="about-kicker">CURRENT FOCUS</span>
+
+            <div class="about-disciplines">
+                Autonomous robotics<span>.</span><br>
+                Control systems<span>.</span><br>
+                Mechatronics<span>.</span>
+            </div>
+
+            <div class="about-location">
+                <span>BASED IN PARIS, FRANCE</span>
+                <p>Open to engineering opportunities.</p>
+            </div>
         </div>
 
-        <h2>Behind the projects.</h2>
+        <div class="about-art" aria-hidden="true">
+    <svg viewBox="0 0 300 380"
+         xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
 
-        <p>
-          My interests lie in robotics, mechatronics and control engineering,
-          with a particular focus on the connection between theoretical models
-          and real-world systems.
-        </p>
-      </section>
+        <defs>
+            <pattern id="about-grid"
+                     width="28" height="28"
+                     patternUnits="userSpaceOnUse">
+
+                <path d="M28 0H0V28"
+                      fill="none"
+                      stroke="#d5d3cd"
+                      stroke-width="0.5"/>
+
+                <path d="M25 0H31 M28 -3V3"
+                      stroke="#bdbbb5"
+                      stroke-width="0.7"/>
+            </pattern>
+        </defs>
+
+        <!-- Background grid -->
+        <rect width="300" height="380"
+              fill="url(#about-grid)"
+              opacity="0.6"/>
+
+        <!-- Geometric construction -->
+        <g fill="none"
+           stroke="#bdbbb5"
+           stroke-width="0.9">
+
+            <circle cx="160" cy="205" r="125"
+                    stroke-dasharray="4 4"/>
+
+            <circle cx="160" cy="205" r="90"/>
+
+            <circle cx="160" cy="205" r="46"
+                    stroke-dasharray="4 4"/>
+
+            <path d="M0 205H300"/>
+            <path d="M160 0V380"/>
+            <path d="M48 380L270 35"/>
+        </g>
+
+        <!-- Red angular trajectory -->
+        <path d="M250 205 A90 90 0 0 1 160 295"
+              fill="none"
+              stroke="#b82025"
+              stroke-width="1.8"/>
+
+        <!-- Reference points -->
+        <rect x="225" y="99"
+              width="7" height="7"
+              fill="#b82025"/>
+
+        <rect x="87" y="313"
+              width="7" height="7"
+              fill="#b82025"/>
+
+        <!-- Origin -->
+        <path d="M154 205H166 M160 199V211"
+              stroke="#777777"
+              stroke-width="1"/>
+
+    </svg>
+</div>
+    </div>
+
+    <div class="about-contact">
+        <div>
+            <span class="about-kicker">LET'S CONNECT</span>
+
+            <h3>Get in touch<span>.</span></h3>
+        </div>
+
+        <div class="about-links">
+            <a href="mailto:aurelien.allam@gmail.com">Email</a>
+
+            <a href="https://www.linkedin.com/in/aureallam/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a href="assets/documents/CV_Aurelien_Allam.pdf"
+               download>
+                Resume
+            </a>
+        </div>
+    </div>
+</section>
     </main>
 
     <!-- FOOTER -->
