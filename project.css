@@ -3186,7 +3186,7 @@ main.project-with-margin {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    background: var(--background);
+    background: transparent;
     padding: 10px 12px;
 }
 
