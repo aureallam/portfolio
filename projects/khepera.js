@@ -2693,3 +2693,639 @@
 
 })();
 
+/* 04 — EXPERIMENTAL RESULTS */
+
+(() => {
+  const root = document.getElementById("results");
+  if (!root) return;
+
+  const videoPath = "../assets/videos/khepera/";
+  const imagePath = "../assets/images/khepera/results/";
+
+  const experiments = {
+    "non-coop": {
+      title: "Non-cooperative",
+      video: "Non_Coop.mov",
+      observation:
+        "The leader advances independently of the followers’ tracking errors.",
+      obstacles: false,
+      phases: [
+        { time: 0, label: "Initial configuration" },
+        { time: 12, label: "Formation recovery" },
+        { time: 26, label: "Final configuration" }
+      ]
+    },
+
+    "non-coop-brait": {
+      title: "Non-cooperative + Braitenberg",
+      video: "Non_Coop_Brait1.mov",
+      observation:
+        "Reactive obstacle avoidance modifies the nominal trajectories while the leader remains independent of the followers’ tracking errors.",
+      obstacles: true,
+      phases: [
+        { time: 0, label: "Initial configuration" },
+        { time: 17, label: "Obstacle interaction" },
+        { time: 37, label: "Final configuration" }
+      ]
+    },
+
+    "coop": {
+      title: "Cooperative",
+      video: "Coop_0.mov",
+      observation:
+        "The leader adjusts its commanded velocity according to the followers’ tracking errors.",
+      obstacles: false,
+      phases: [
+        { time: 0, label: "Initial configuration" },
+        { time: 13, label: "Coordinated motion" },
+        { time: 27, label: "Final configuration" }
+      ]
+    },
+
+    "coop-brait": {
+      title: "Cooperative + Braitenberg",
+      video: "Coop_Brait1_1.mov",
+      observation:
+        "Cooperative velocity control is combined with reactive obstacle avoidance.",
+      obstacles: true,
+      phases: [
+        { time: 0, label: "Initial configuration" },
+        { time: 19, label: "Obstacle interaction" },
+        { time: 35, label: "Final configuration" }
+      ]
+    }
+  };
+
+  const video = root.querySelector("#results-video");
+  const trajectory = root.querySelector("#results-trajectory");
+  const buttons = root.querySelectorAll("[data-result-mode]");
+  const phaseGrid = root.querySelector("#results-phase-grid");
+  const videoLabel = root.querySelector("#results-video-label");
+  const obstacleNote = root.querySelector("#results-obstacle-note");
+  const observation = root.querySelector("#results-observation");
+
+  if (!video || !trajectory) return;
+
+  let currentMode = null;
+
+  /* KEY EXPERIMENTAL PHASES */
+
+  function renderPhases(key) {
+    if (!phaseGrid) return;
+
+    phaseGrid.replaceChildren();
+
+    experiments[key].phases.forEach((phase, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+
+      const image = document.createElement("img");
+
+      image.src =
+        imagePath + key + "-phase" + (index + 1) + ".jpg";
+
+      image.alt = phase.label;
+      image.loading = "lazy";
+
+      const label = document.createElement("span");
+      const time = document.createElement("small");
+
+      const minutes = Math.floor(phase.time / 60);
+      const seconds = phase.time % 60;
+
+      time.textContent =
+        `${minutes}:${String(seconds).padStart(2, "0")}`;
+
+      label.append(time, phase.label);
+      button.append(image, label);
+
+      button.addEventListener("click", () => {
+        function seek() {
+          if (currentMode !== key) return;
+
+          video.pause();
+
+          video.currentTime = Math.min(
+            phase.time,
+            video.duration
+          );
+        }
+
+        if (video.readyState >= 1) {
+          seek();
+        } else {
+          video.addEventListener(
+            "loadedmetadata",
+            seek,
+            { once: true }
+          );
+        }
+      });
+
+      phaseGrid.append(button);
+    });
+  }
+
+  /* EXPERIMENT SELECTION */
+
+  function selectExperiment(key) {
+    const experiment = experiments[key];
+
+    if (!experiment || currentMode === key) return;
+
+    currentMode = key;
+
+    buttons.forEach(button => {
+      const active = button.dataset.resultMode === key;
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    // Update video
+    video.pause();
+    video.src = videoPath + experiment.video;
+    video.load();
+
+    // Update trajectory figure
+    trajectory.src = imagePath + key + ".png";
+
+    trajectory.alt =
+      "Recorded trajectories — " + experiment.title;
+
+    // Update captions and observations
+    if (videoLabel) {
+      videoLabel.textContent =
+        experiment.title.toUpperCase();
+    }
+
+    if (obstacleNote) {
+      obstacleNote.hidden = !experiment.obstacles;
+    }
+
+    if (observation) {
+      observation.textContent = experiment.observation;
+    }
+
+    // Update key experimental phases
+    renderPhases(key);
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectExperiment(button.dataset.resultMode);
+    });
+  });
+
+  /* INITIAL CONFIGURATION */
+
+  selectExperiment("non-coop");
+
+})();
+
+/* PROJECT NAVIGATION — SCROLL SPY */
+
+(() => {
+    const navigation = document.querySelector(".project-navigation");
+
+    if (!navigation) return;
+
+    const links = [...navigation.querySelectorAll('a[href^="#"]')];
+
+    const sections = links
+        .map(link => document.getElementById(link.hash.slice(1)))
+        .filter(Boolean);
+
+    let ticking = false;
+    let activeId = null;
+
+    function updateNavigation() {
+        const threshold =
+            navigation.getBoundingClientRect().bottom + 100;
+
+        let currentSection = null;
+
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= threshold) {
+                currentSection = section.id;
+            }
+        }
+
+        // Ensure the conclusion is selected at the bottom.
+        if (
+            window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 5
+        ) {
+            currentSection = sections.at(-1)?.id;
+        }
+
+        if (currentSection !== activeId) {
+            activeId = currentSection;
+
+            links.forEach(link => {
+                const active = link.hash === `#${activeId}`;
+
+                link.classList.toggle("is-active", active);
+
+                if (active) {
+                    link.setAttribute("aria-current", "location");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+        }
+
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            requestAnimationFrame(updateNavigation);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll);
+
+    updateNavigation();
+})();
+
+/* ========================================
+   COMMUNICATION NETWORK
+======================================== */
+
+(() => {
+    const canvas = document.getElementById(
+        "communication-network-canvas"
+    );
+
+    const toggle = document.getElementById(
+        "communication-toggle"
+    );
+
+    if (!canvas || !toggle) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const colors = {
+        background: "#17191a",
+        grid: "#292b2c",
+        red: "#e34346",
+        white: "#dddddd",
+        muted: "#888888"
+    };
+
+    let playing = true;
+    let visible = false;
+    let animationId = null;
+    let previousTime = null;
+    let elapsed = 0;
+
+    /* GRID */
+
+    function drawGrid() {
+        ctx.fillStyle = colors.background;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = colors.grid;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+
+        for (let x = 0; x <= W; x += 22) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+        }
+
+        for (let y = 0; y <= H; y += 22) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+        }
+
+        ctx.stroke();
+    }
+
+    /* TEXT */
+
+    function text(
+        value, x, y,
+        color = colors.white,
+        size = 13,
+        align = "center"
+    ) {
+        ctx.fillStyle = color;
+        ctx.font = `${size}px "IBM Plex Mono", monospace`;
+        ctx.textAlign = align;
+        ctx.textBaseline = "middle";
+        ctx.fillText(value, x, y);
+    }
+
+    /* CONNECTION PATHS */
+
+    const paths = [
+        [[172, 190], [232, 190]],
+
+        [[410, 190], [458, 190],
+         [458, 65], [530, 65]],
+
+        [[410, 190], [530, 190]],
+
+        [[410, 190], [458, 190],
+         [458, 315], [530, 315]]
+    ];
+
+    function drawPath(points, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+
+        points.slice(1).forEach(point => {
+            ctx.lineTo(...point);
+        });
+
+        ctx.stroke();
+
+        const end = points[points.length - 1];
+        const before = points[points.length - 2];
+
+        const angle = Math.atan2(
+            end[1] - before[1],
+            end[0] - before[0]
+        );
+
+        ctx.beginPath();
+        ctx.moveTo(
+            end[0] - 8 * Math.cos(angle - 0.5),
+            end[1] - 8 * Math.sin(angle - 0.5)
+        );
+        ctx.lineTo(...end);
+        ctx.lineTo(
+            end[0] - 8 * Math.cos(angle + 0.5),
+            end[1] - 8 * Math.sin(angle + 0.5)
+        );
+        ctx.stroke();
+    }
+
+    /* MOVING DATA PACKETS */
+
+    function pointOnPath(points, progress) {
+        const lengths = [];
+        let total = 0;
+
+        for (let i = 1; i < points.length; i++) {
+            const length = Math.hypot(
+                points[i][0] - points[i - 1][0],
+                points[i][1] - points[i - 1][1]
+            );
+
+            lengths.push(length);
+            total += length;
+        }
+
+        let distance = progress * total;
+
+        for (let i = 0; i < lengths.length; i++) {
+            if (distance <= lengths[i]) {
+                const f = distance / lengths[i];
+
+                return {
+                    x: points[i][0] +
+                       (points[i + 1][0] - points[i][0]) * f,
+
+                    y: points[i][1] +
+                       (points[i + 1][1] - points[i][1]) * f
+                };
+            }
+
+            distance -= lengths[i];
+        }
+
+        const end = points[points.length - 1];
+
+        return { x: end[0], y: end[1] };
+    }
+
+    function drawPacket(path, progress, color) {
+        const point = pointOnPath(path, progress);
+
+        ctx.fillStyle = color;
+        ctx.fillRect(point.x - 6, point.y - 3, 12, 6);
+    }
+
+    /* SOFTWARE MODULES */
+
+    function drawModule(x, y, w, h, title, subtitle, active) {
+        ctx.fillStyle = colors.background;
+        ctx.strokeStyle = active ? colors.red : colors.muted;
+        ctx.lineWidth = 1.4;
+
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+
+        text(
+            title,
+            x + w / 2,
+            y + 24,
+            active ? colors.red : colors.white,
+            17
+        );
+
+        text(
+            subtitle,
+            x + w / 2,
+            y + 45,
+            colors.muted,
+            10
+        );
+
+        if (active) {
+            text(
+                "44-BYTE BUFFER",
+                x + w / 2,
+                y + 63,
+                colors.muted,
+                10
+            );
+        }
+    }
+
+    /* KHEPERA IV — TOP VIEW */
+
+function drawKhepera(x, y, id, label, leader) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Circular chassis
+    ctx.beginPath();
+    ctx.arc(0, 0, 30, 0, Math.PI * 2);
+    ctx.fillStyle = "#242627";
+    ctx.fill();
+
+    ctx.strokeStyle = leader ? colors.red : "#aaaaaa";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // Inner circle
+    ctx.beginPath();
+    ctx.arc(0, 0, 14, 0, Math.PI * 2);
+    ctx.strokeStyle = "#777777";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Differential drive wheels
+    ctx.fillStyle = "#bbbbbb";
+    ctx.fillRect(-32, -14, 6, 28);
+    ctx.fillRect(26, -14, 6, 28);
+
+    // Robot identifier
+    text(id, 0, 0, colors.white, 12);
+
+    ctx.restore();
+
+    // Robot label
+    text(
+        label,
+        x + 44,
+        y - 7,
+        leader ? colors.red : colors.white,
+        12,
+        "left"
+    );
+
+    text(
+        "C / LINUX",
+        x + 44,
+        y + 12,
+        colors.muted,
+        10,
+        "left"
+    );
+}
+
+    /* RENDER */
+
+    function render() {
+        drawGrid();
+
+        paths.forEach((path, i) => {
+            drawPath(
+                path,
+                i === 0 ? colors.muted : colors.red
+            );
+        });
+
+        drawModule(
+            12, 156, 160, 68,
+            "SwisTrack",
+            "LOCALIZATION",
+            false
+        );
+
+        drawModule(
+            232, 147, 178, 86,
+            "EjsS / Java",
+            "MONITOR MODULE",
+            true
+        );
+
+        text("30001", 202, 177, colors.muted, 10);
+
+        drawKhepera(563, 65, "1", "LEADER", true);
+        drawKhepera(563, 190, "2", "FOLLOWER 01", false);
+        drawKhepera(563, 315, "3", "FOLLOWER 02", false);
+
+        paths.forEach((path, i) => {
+            const progress =
+                ((elapsed + i * 320) % 2200) / 2200;
+
+            drawPacket(
+                path,
+                progress,
+                i === 0 ? colors.white : colors.red
+            );
+        });
+    }
+
+    /* ANIMATION LIFECYCLE */
+
+    function animate(now) {
+        animationId = null;
+
+        if (!playing || !visible || document.hidden) {
+            previousTime = null;
+            return;
+        }
+
+        if (previousTime !== null) {
+            elapsed += Math.min(now - previousTime, 50);
+        }
+
+        previousTime = now;
+
+        render();
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    function start() {
+        if (
+            animationId === null &&
+            playing &&
+            visible &&
+            !document.hidden
+        ) {
+            previousTime = null;
+            animationId = requestAnimationFrame(animate);
+        }
+    }
+
+    function stop() {
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        previousTime = null;
+    }
+
+    /* PLAY / PAUSE */
+
+    toggle.addEventListener("click", () => {
+        playing = !playing;
+
+        toggle.textContent = playing ? "Ⅱ" : "▷";
+
+        toggle.setAttribute(
+            "aria-label",
+            playing
+                ? "Pause communication animation"
+                : "Play communication animation"
+        );
+
+        playing ? start() : stop();
+    });
+
+    /* STOP WHEN OUTSIDE THE VIEWPORT */
+
+    const observer = new IntersectionObserver(
+        entries => {
+            visible = entries[0].isIntersecting;
+            visible ? start() : stop();
+        },
+        { threshold: 0.05 }
+    );
+
+    observer.observe(canvas);
+
+    document.addEventListener("visibilitychange", () => {
+        document.hidden ? stop() : start();
+    });
+
+    render();
+})();

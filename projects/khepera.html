@@ -1121,45 +1121,222 @@ $FRAMENUMBER,94262</code></pre>
 
           <!-- EJSS -->
 
-          <div class="platform-subsection">
-            <span class="platform-kicker">SUPERVISION / 03</span>
+<div class="communication-section">
+  <span class="platform-kicker">
+    SUPERVISION &amp; COMMUNICATION / 03
+  </span>
 
-            <h3>EjsS — Supervision and data distribution.</h3>
+  <h3>EjsS — Connecting the agents.</h3>
 
-            <p>
-              The Monitor Module is a Java-based application developed
-              using Easy Java Simulations (EjsS). It acts as an intermediary
-              between the operator, the external positioning system and
-              the embedded robotic controllers.
-            </p>
+  <p>
+    The Monitor Module acts as the communication layer between
+    the external localization system and the embedded robotic
+    controllers. Developed in Java using Easy Java Simulations
+    (EjsS), it processes incoming SwisTrack frames and
+    distributes binary messages to each robot over TCP/IP.
+  </p>
 
-            <p>
-              The application receives and parses SwisTrack messages,
-              associates measurements with individual robot identifiers
-              and provides a graphical interface for monitoring the
-              experimental environment and defining control objectives.
-            </p>
+  <!-- 01 — COMMUNICATION PROTOCOL -->
 
-            <p>
-              Positioning information and control references are packaged
-              into data buffers and transmitted to the corresponding
-              robots through TCP/IP connections over the local wireless
-              network.
-            </p>
+  <div class="communication-block">
+    <span class="platform-kicker">
+      COMMUNICATION PROTOCOL
+    </span>
 
-            <figure class="platform-figure">
-              <img
-                src="../assets/images/khepera/Interface de supervision Java_EjsS en tons crème.png"
-                alt="Original EjsS Monitor Module interface"
-                loading="lazy"
-                decoding="async"
-              />
+    <h4>Extending the shared information.</h4>
 
-              <figcaption>
-                FIG. 11 / JAVA-BASED MONITORING INTERFACE
-              </figcaption>
-            </figure>
+    <p>
+      Localization measurements are associated with individual
+      robot identifiers and combined with control references.
+      To enable cooperative formation control, I extended
+      the communication buffer to include the global positions
+      of both followers, giving the leader the information
+      required to estimate their tracking errors.
+    </p>
+
+    <div class="protocol-summary">
+
+      <div class="protocol-metric">
+        <span>ORIGINAL PROTOCOL</span>
+        <strong>28 bytes</strong>
+        <small>7 integer fields</small>
+      </div>
+
+      <div class="protocol-arrow">→</div>
+
+      <div class="protocol-metric protocol-extended">
+        <span>EXTENDED PROTOCOL</span>
+        <strong>44 bytes</strong>
+        <small>11 integer fields</small>
+      </div>
+
+      <div class="protocol-specification">
+        <span>FIELD SIZE</span>
+        <strong>32 bits</strong>
+      </div>
+
+      <div class="protocol-specification">
+        <span>COORDINATES</span>
+        <strong>Integer · cm</strong>
+      </div>
+
+    </div>
+
+    <!-- BINARY BUFFER -->
+
+    <figure class="protocol-figure">
+      <div class="protocol-scroll">
+        <div class="protocol-buffer">
+
+          <div class="protocol-offsets">
+            <span>0–3</span>
+            <span>4–7</span>
+            <span>8–11</span>
+            <span>12–15</span>
+            <span>16–19</span>
+            <span>20–23</span>
+            <span>24–27</span>
+            <span>28–31</span>
+            <span>32–35</span>
+            <span>36–39</span>
+            <span>40–43</span>
           </div>
+
+          <div class="protocol-fields">
+            <span>X<sub>i</sub></span>
+            <span>Y<sub>i</sub></span>
+            <span>θ<sub>i</sub></span>
+            <span>X<sub>p</sub></span>
+            <span>Y<sub>p</sub></span>
+            <span>θ<sub>L</sub></span>
+            <span>ID</span>
+            <span class="extended">X<sub>F1</sub></span>
+            <span class="extended">Y<sub>F1</sub></span>
+            <span class="extended">X<sub>F2</sub></span>
+            <span class="extended">Y<sub>F2</sub></span>
+          </div>
+
+          <div class="protocol-groups">
+            <span class="group-pose">LOCAL POSE</span>
+            <span class="group-reference">REFERENCE DATA</span>
+            <span class="group-id">ID</span>
+
+            <span class="group-extension">
+              COOPERATIVE EXTENSION
+              <small>+16 BYTES</small>
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <figcaption>
+        FIG. 11A / EXTENDED BINARY COMMUNICATION PROTOCOL
+      </figcaption>
+    </figure>
+
+    <div class="communication-insight">
+      <p>
+        The extended buffer enables the leader to estimate
+        follower tracking errors locally, without direct
+        robot-to-robot communication.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- 02 — NETWORK ARCHITECTURE -->
+
+  <div class="communication-block">
+
+    <span class="platform-kicker">
+      NETWORK ARCHITECTURE
+    </span>
+
+    <h4>Shared data. Independent decisions.</h4>
+
+    <p>
+      Localization data is distributed centrally, while each
+      robot executes its own control algorithm in C on its
+      embedded Linux system.
+    </p>
+
+    <div class="communication-network-layout">
+
+      <figure class="communication-network-figure">
+
+        <div class="communication-network-panel">
+
+          <div class="communication-panel-header">
+            <span>COMMUNICATION TOPOLOGY</span>
+            <span>TCP/IP</span>
+          </div>
+
+          <canvas
+            id="communication-network-canvas"
+            width="760"
+            height="380"
+            aria-label="Animated data distribution between
+            SwisTrack, EjsS and three Khepera IV robots"
+          ></canvas>
+
+          <div class="communication-panel-footer">
+            <span>CENTRALIZED DATA / ONBOARD CONTROL</span>
+
+            <button
+              id="communication-toggle"
+              type="button"
+              aria-label="Pause communication animation"
+            >
+              Ⅱ
+            </button>
+          </div>
+
+        </div>
+
+        <figcaption>
+          FIG. 11B / CONCEPTUAL COMMUNICATION ANIMATION
+        </figcaption>
+
+      </figure>
+
+      <div class="communication-challenges">
+
+        <span class="platform-kicker">
+          IMPLEMENTATION CHALLENGES
+        </span>
+
+        <div class="communication-challenge">
+          <span class="challenge-number">01.</span>
+
+          <div>
+            <h5>Temporal consistency</h5>
+            <p>
+              Independent processing and sequential message
+              transmission can introduce temporal discrepancies
+              between the state estimates used by each robot.
+            </p>
+          </div>
+        </div>
+
+        <div class="communication-challenge">
+          <span class="challenge-number">02.</span>
+
+          <div>
+            <h5>Network scalability</h5>
+            <p>
+              The fixed-size buffer is designed for three agents.
+              Supporting additional robots would require a more
+              flexible message structure.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
 
           <!-- EMBEDDED CONTROL -->
 
@@ -1672,11 +1849,98 @@ $FRAMENUMBER,94262</code></pre>
       </p>
     </div>
 
+    <!-- OBSTACLE AVOIDANCE -->
+
+    <div class="platform-subsection braitenberg-section">
+      <span class="platform-kicker">OBSTACLE AVOIDANCE / 02</span>
+      <h3>Navigating the unexpected.</h3>
+      <div class="braitenberg-intro">
+        <p>The position controller generates motion commands towards a desired target, without accounting for obstacles along the robot's trajectory.</p>
+        <p>Inspired by Braitenberg's reactive approach, obstacle avoidance is achieved by directly linking infrared sensor measurements to differential wheel velocity corrections.</p>
+      </div>
+      <figure class="platform-figure braitenberg-figure">
+        <div class="braitenberg-comparison">
+          <div class="braitenberg-case">
+            <svg viewBox="0 0 260 135" role="img" aria-label="Obstacle on the right, leftward correction">
+              <g transform="">
+                <rect x="162" y="12" width="49" height="22" fill="#d5d3cd" stroke="#999" stroke-width=".7"/>
+                <path d="M148 67 L162 20 L211 34 Z" fill="var(--accent)" opacity=".12"/>
+                <circle cx="130" cy="85" r="28" fill="var(--background)" stroke="var(--foreground)"/>
+                <rect x="98" y="73" width="7" height="24" rx="1" fill="var(--foreground)"/>
+                <rect x="155" y="73" width="7" height="24" rx="1" fill="var(--foreground)"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-135 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-90 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-45 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(0 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(45 130 85)" fill="var(--accent)"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(90 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(135 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(180 130 85)" fill="#999"/>
+                <path d="M130 53 Q125 24 93 15 M99 23 L93 15 L103 13" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                <path d="M130 95 V73 M125 79 L130 73 L135 79" fill="none" stroke="var(--foreground)"/>
+              </g>
+              <text x="88" y="88" text-anchor="end" fill="var(--muted)" font-size="11">− Δv<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+              <text x="172" y="88" fill="var(--accent)" font-size="11">+ Δv<tspan baseline-shift="sub" font-size="8">R</tspan></text>
+            </svg>
+            <strong>Obstacle on the right</strong>
+            <span>Leftward correction</span>
+          </div>
+          <div class="braitenberg-case">
+            <svg viewBox="0 0 260 135" role="img" aria-label="Obstacle on the left, rightward correction">
+              <g transform="translate(260 0) scale(-1 1)">
+                <rect x="162" y="12" width="49" height="22" fill="#d5d3cd" stroke="#999" stroke-width=".7"/>
+                <path d="M148 67 L162 20 L211 34 Z" fill="var(--accent)" opacity=".12"/>
+                <circle cx="130" cy="85" r="28" fill="var(--background)" stroke="var(--foreground)"/>
+                <rect x="98" y="73" width="7" height="24" rx="1" fill="var(--foreground)"/>
+                <rect x="155" y="73" width="7" height="24" rx="1" fill="var(--foreground)"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-135 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-90 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(-45 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(0 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(45 130 85)" fill="var(--accent)"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(90 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(135 130 85)" fill="#999"/>
+                <circle cx="130" cy="60" r="2.5" transform="rotate(180 130 85)" fill="#999"/>
+                <path d="M130 53 Q125 24 93 15 M99 23 L93 15 L103 13" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                <path d="M130 95 V73 M125 79 L130 73 L135 79" fill="none" stroke="var(--foreground)"/>
+              </g>
+              <text x="88" y="88" text-anchor="end" fill="var(--accent)" font-size="11">+ Δv<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+              <text x="172" y="88" fill="var(--muted)" font-size="11">− Δv<tspan baseline-shift="sub" font-size="8">R</tspan></text>
+            </svg>
+            <strong>Obstacle on the left</strong>
+            <span>Rightward correction</span>
+          </div>
+        </div>
+        <figcaption>FIG. 14 / REACTIVE OBSTACLE AVOIDANCE — CONCEPTUAL REPRESENTATION</figcaption>
+      </figure>
+      <div class="braitenberg-feedback">
+        <div>
+          <span class="platform-kicker">REACTIVE CONTROL LAW</span>
+          <h4>Weighted sensor feedback.</h4>
+        </div>
+        <p>Each selected infrared distance contributes to a weighted correction of the nominal wheel velocities. The correction increases as the obstacle gets closer.</p>
+      </div>
+      <h4 class="braitenberg-architecture-title">A complementary control layer.</h4>
+      <figure class="platform-figure braitenberg-architecture">
+        <div class="braitenberg-flow">
+          <div class="braitenberg-node braitenberg-villela"><strong>Villela</strong><span>POSITION CONTROL</span></div>
+          <span class="braitenberg-arrow braitenberg-arrow-one" aria-hidden="true">→</span>
+          <div class="braitenberg-node braitenberg-sensors"><strong>Infrared sensors</strong></div>
+          <span class="braitenberg-sensor-arrow" aria-hidden="true">↓</span>
+          <div class="braitenberg-node braitenberg-reactive"><strong>Braitenberg</strong><span>REACTIVE CORRECTION</span></div>
+          <span class="braitenberg-arrow braitenberg-arrow-two" aria-hidden="true">→</span>
+          <div class="braitenberg-node braitenberg-saturation"><strong>Saturation</strong><span>MOTOR COMMANDS</span></div>
+        </div>
+        <figcaption>FIG. 15 / REACTIVE CONTROL ARCHITECTURE</figcaption>
+      </figure>
+      <p>Rather than replacing the position controller, the reactive algorithm modifies its output according to the robot's immediate surroundings. These individual navigation mechanisms provide the basis for coordinated multi-robot motion.</p>
+    </div>
+
     <!-- FORMATION CONTROL -->
 
     <div class="platform-subsection">
       <span class="platform-kicker">
-        FORMATION CONTROL / 02
+        FORMATION CONTROL / 03
       </span>
 
       <h3>Building a moving geometric reference.</h3>
@@ -2025,90 +2289,74 @@ $FRAMENUMBER,94262</code></pre>
 <!-- INTERACTIVE FORMATION GEOMETRY -->
 
 <figure class="platform-figure">
-  <div class="control-panel">
+  <div class="control-panel formation-compact">
+
     <div class="panel-header">
       <span>FORMATION GEOMETRY</span>
       <span>LEADER-FOLLOWER</span>
     </div>
 
-    <canvas
-      id="formation-geometry-canvas"
-      width="800"
-      height="480"
-      aria-label="Interactive triangular formation geometry"
-    ></canvas>
+    <div class="formation-compact-layout">
 
-    <div class="control-readouts">
-      <div>
-        <span>LEADER HEADING</span>
-        <strong id="formation-angle-value">
-          25°
-        </strong>
+      <canvas
+        id="formation-geometry-canvas"
+        width="800"
+        height="480"
+        aria-label="Interactive triangular formation geometry"
+      ></canvas>
+
+      <div class="formation-compact-settings">
+
+        <label class="control-slider">
+          <span>LEADER HEADING</span>
+          <strong id="formation-angle-value">25°</strong>
+          <input
+            id="formation-angle"
+            type="range"
+            min="-180"
+            max="180"
+            step="1"
+            value="25"
+          />
+        </label>
+
+        <label class="control-slider">
+          <span>LONGITUDINAL OFFSET</span>
+          <strong id="formation-u-value">25 cm</strong>
+          <input
+            id="formation-u"
+            type="range"
+            min="15"
+            max="35"
+            step="1"
+            value="25"
+          />
+        </label>
+
+        <label class="control-slider">
+          <span>LATERAL OFFSET</span>
+          <strong id="formation-v-value">15 cm</strong>
+          <input
+            id="formation-v"
+            type="range"
+            min="10"
+            max="25"
+            step="1"
+            value="15"
+          />
+        </label>
+
       </div>
-
-      <div>
-        <span>LONGITUDINAL OFFSET</span>
-        <strong id="formation-u-value">
-          25 cm
-        </strong>
-      </div>
-
-      <div>
-        <span>LATERAL OFFSET</span>
-        <strong id="formation-v-value">
-          15 cm
-        </strong>
-      </div>
-    </div>
-
-    <div class="control-interactions formation-parameters">
-      <label class="control-slider">
-        <span>Leader orientation</span>
-
-        <input
-          id="formation-angle"
-          type="range"
-          min="-180"
-          max="180"
-          step="1"
-          value="25"
-        />
-      </label>
-
-      <label class="control-slider">
-        <span>Longitudinal offset</span>
-
-        <input
-          id="formation-u"
-          type="range"
-          min="15"
-          max="35"
-          step="1"
-          value="25"
-        />
-      </label>
-
-      <label class="control-slider">
-        <span>Lateral offset</span>
-
-        <input
-          id="formation-v"
-          type="range"
-          min="10"
-          max="25"
-          step="1"
-          value="15"
-        />
-      </label>
     </div>
 
     <div class="control-panel-note">
       ADJUST THE LEADER HEADING AND FORMATION OFFSETS
     </div>
+
   </div>
 
   <figcaption>
-    FIG. 14 / GEOMETRIC CONSTRUCTION OF THE
+    FIG. 16 / GEOMETRIC CONSTRUCTION OF THE
     TRIANGULAR FORMATION — INTERACTIVE
   </figcaption>
 </figure>
@@ -2195,38 +2443,45 @@ $FRAMENUMBER,94262</code></pre>
 
 <!-- COOPERATIVE CONTROL -->
 
-
-<div class="platform-subsection">
+<div class="platform-subsection cooperative-editorial">
 
   <span class="platform-kicker">
-    COOPERATIVE CONTROL / 03
+    COOPERATIVE CONTROL / 04
   </span>
 
   <h3>When the leader adapts.</h3>
 
-  <p>
-    In the previous formation control strategy, the
-    leader follows its navigation objective independently
-    of the followers' behaviour, regardless of their
-    ability to maintain the desired configuration.
-  </p>
+  <div class="cooperative-intro-grid">
 
-  <p>
-    To improve collective coordination, a cooperative
-    feedback mechanism was introduced, allowing the
-    leader to adjust its linear velocity according to
-    the formation errors of both followers.
-  </p>
+    <p>
+      In the previous formation control strategy, the
+      leader follows its navigation objective independently
+      of the followers' behaviour, regardless of their
+      ability to maintain the desired configuration.
+    </p>
+
+    <p>
+      To improve collective coordination, a cooperative
+      feedback mechanism was introduced, allowing the
+      leader to adjust its linear velocity according to
+      the formation errors of both followers.
+    </p>
+
+  </div>
 
   <!-- COOPERATIVE CONTROL THEORY -->
 
-  <h4>A new velocity control law.</h4>
+  <div class="cooperative-law-intro">
 
-  <p>
-    The original position controller is extended
-    with a corrective term proportional to the
-    sum of the followers' position errors.
-  </p>
+    <h4>A new velocity control law.</h4>
+
+    <p>
+      The original position controller is extended
+      with a corrective term proportional to the
+      sum of the followers' position errors.
+    </p>
+
+  </div>
 
   <!-- INTERACTIVE COOPERATIVE CONTROL -->
 
@@ -2235,7 +2490,7 @@ $FRAMENUMBER,94262</code></pre>
   <div class="control-panel cooperative-panel">
 
     <div class="panel-header">
-      <span>03 / COOPERATIVE CONTROL</span>
+      <span>04 / COOPERATIVE CONTROL</span>
       <span>INTERACTIVE MODEL</span>
     </div>
 
@@ -2385,7 +2640,7 @@ $FRAMENUMBER,94262</code></pre>
   </div>
 
   <figcaption>
-    FIG. 15 / COOPERATIVE FORMATION CONTROL —
+    FIG. 17 / COOPERATIVE FORMATION CONTROL —
     INTERACTIVE CONCEPTUAL MODEL
   </figcaption>
 
@@ -2393,136 +2648,539 @@ $FRAMENUMBER,94262</code></pre>
 
   <!-- CONTROL LAW INTERPRETATION -->
 
-  <p>
-    As the followers deviate from their desired
-    positions, the cooperative term reduces the
-    leader's linear velocity, giving the robotic
-    agents additional time to recover the formation.
-    When both position errors vanish, the original
-    velocity command is recovered.
-  </p>
+<div class="cooperative-interpretation">
 
-  <p>
-    The cooperative gain K<sub>f</sub> introduces
-    a trade-off between navigation performance and
-    formation cohesion, allowing the leader to adapt
-    its behaviour to the capabilities of the group.
-  </p>
+  <div class="cooperative-interpretation-heading">
 
-  <!-- EMBEDDED IMPLEMENTATION -->
+    <span class="platform-kicker">
+      CONTROL LAW INTERPRETATION
+    </span>
 
-  <div class="cooperative-implementation">
-
-    <h4>From theory to embedded implementation.</h4>
-
-    <p>
-      Independent control execution and asynchronous
-      measurement processing introduced discrepancies
-      in the formation errors computed by the robotic
-      agents. Two adjustments were implemented to
-      improve control consistency.
-    </p>
-
-    <div class="cooperative-implementation-grid">
-
-      <!-- FOLLOWER CONTROLLER -->
-
-      <div class="cooperative-implementation-item">
-
-        <span class="cooperative-implementation-label">
-          01 / FOLLOWER CONTROLLER
-        </span>
-
-        <h4>Conditional target updates.</h4>
-
-        <p>
-          Virtual targets are updated when leader
-          translation is detected, preventing
-          stationary rotations from continuously
-          modifying the followers' objectives.
-        </p>
-
-      </div>
-
-      <!-- LEADER CONTROLLER -->
-
-      <div class="cooperative-implementation-item">
-
-        <span class="cooperative-implementation-label">
-          02 / LEADER CONTROLLER
-        </span>
-
-        <h4>Consistent error estimation.</h4>
-
-        <p>
-          Formation errors are updated conditionally
-          to maintain consistency with the followers'
-          latest valid target positions.
-        </p>
-
-      </div>
-
-    </div>
+    <h4>A collective<br />pace.</h4>
 
   </div>
 
-  <!-- TRANSITION TO OBSTACLE AVOIDANCE -->
+  <div class="cooperative-interpretation-text">
 
-  <p>
-    While cooperative feedback addresses formation
-    coordination, it does not explicitly account for
-    obstacles in the environment. An additional
-    reactive control strategy is therefore required.
-  </p>
+    <p>
+      As the followers deviate from their desired
+      positions, the cooperative term reduces the
+      leader's linear velocity, giving the robotic
+      agents additional time to recover the formation.
+      When both position errors vanish, the original
+      velocity command is recovered.
+    </p>
+
+    <p>
+      The cooperative gain K<sub>f</sub> introduces
+      a trade-off between navigation performance and
+      formation cohesion, allowing the leader to adapt
+      its behaviour to the capabilities of the group.
+    </p>
+
+  </div>
+
+</div>
+
+  <!-- EMBEDDED IMPLEMENTATION -->
+<!-- EMBEDDED IMPLEMENTATION -->
+<div class="cooperative-implementation">
+    <div class="cooperative-implementation-intro">
+        <div>
+            <span class="platform-kicker">
+                EMBEDDED IMPLEMENTATION
+            </span>
+            <h4>Beyond theory.</h4>
+        </div>
+
+        <p>
+            Independent control execution and asynchronous
+            measurement processing introduced discrepancies
+            in the formation errors computed by the robotic
+            agents. Two adjustments were implemented to
+            improve control consistency.
+        </p>
+    </div>
+
+    <div class="cooperative-implementation-grid">
+        <!-- FOLLOWER CONTROLLER -->
+        <div class="cooperative-implementation-item">
+            <div class="cooperative-item-heading">
+                <span class="cooperative-item-number">01.</span>
+                <span class="cooperative-implementation-label">
+                    FOLLOWER CONTROLLER
+                </span>
+            </div>
+
+            <h4>Conditional target updates.</h4>
+
+            <p>
+                Virtual targets are updated when leader
+                translation is detected, preventing stationary
+                rotations from continuously modifying the
+                followers' objectives.
+            </p>
+        </div>
+
+        <!-- LEADER CONTROLLER -->
+        <div class="cooperative-implementation-item">
+            <div class="cooperative-item-heading">
+                <span class="cooperative-item-number">02.</span>
+                <span class="cooperative-implementation-label">
+                    LEADER CONTROLLER
+                </span>
+            </div>
+
+            <h4>Consistent error estimation.</h4>
+
+            <p>
+                Formation errors are updated conditionally
+                to maintain consistency with the followers'
+                latest valid target positions.
+            </p>
+        </div>
+    </div>
+</div>
+
+  <!-- TRANSITION TO EXPERIMENTAL RESULTS -->
+  <p>These control strategies were evaluated in simulation and on the physical robotic platform.</p>
 
 </div>
 
 
 
 
-<!-- OBSTACLE AVOIDANCE — TO BE ADDED -->
+
 
 </div>
 </section>
 
 
       <!-- ========================================
-           05 — EXPERIMENTAL RESULTS
+           04 — EXPERIMENTAL RESULTS
       ========================================= -->
 
       <section class="editorial-section" id="results">
         <div class="editorial-index">
-          <span>05.</span>
+          <span>04.</span>
           <p>EXPERIMENTAL RESULTS</p>
         </div>
+        <div class="editorial-content results-content">
+          <h2>Collective motion in practice.</h2>
+          <p class="lead-paragraph">Real-world experiments with cooperative and non-cooperative control strategies.</p>
+          <div class="results-lab">
+            <span class="platform-kicker">01 / EXPERIMENTAL RESULTS</span>
+            <div class="results-tabs" role="group" aria-label="Control configuration">
+              <button type="button" data-result-mode="non-coop" aria-pressed="true" class="active"><span>01</span>Non-cooperative</button>
+<button type="button" data-result-mode="non-coop-brait" aria-pressed="false"><span>02</span>Non-cooperative + Braitenberg</button>
+<button type="button" data-result-mode="coop" aria-pressed="false"><span>03</span>Cooperative</button>
+<button type="button" data-result-mode="coop-brait" aria-pressed="false"><span>04</span>Cooperative + Braitenberg</button>
+            </div>
+            <div class="results-study">
+              <figure class="results-figure results-film">
+                <span class="results-small-label">EXPERIMENTAL FOOTAGE</span>
+                <video id="results-video" controls playsinline preload="none" src="../assets/videos/khepera/Non_Coop.mp4"></video>
+                <figcaption>FIG. 18 / REAL-WORLD EXPERIMENT — <span id="results-video-label">NON-COOPERATIVE</span></figcaption>
+              </figure>
+              <div class="results-analysis">
+                <div class="results-heading"><h3>Spatial trajectories.</h3><span>X / Y — CM</span></div>
+                <figure class="results-figure">
+                  <img id="results-trajectory" src="../assets/images/khepera/results/non-coop.png" alt="Recorded trajectories for non-cooperative control" />
+                  <figcaption>FIG. 19 / RECORDED TRAJECTORIES. <span id="results-obstacle-note" hidden> INITIAL OBSTACLE LOCATIONS ESTIMATED FROM VIDEO FOOTAGE.</span></figcaption>
+                </figure>
+                <div class="results-observation" aria-live="polite">
+                  <span class="platform-kicker">EXPERIMENTAL OBSERVATIONS</span>
+                  <p id="results-observation">The leader advances independently of the followers’ tracking errors.</p>
+                </div>
+              </div>
+            </div>
+           
+<div class="comparative-analysis">
 
-        <div class="editorial-content">
-          <h2>Beyond the simulation.</h2>
+  <span class="platform-kicker">
+    02 / COMPARATIVE ANALYSIS
+  </span>
+
+  <h3 class="comparison-title">The effect of cooperation.</h3>
+
+  <p class="comparison-intro">
+    Comparison of cooperative and non-cooperative formation
+    control in an obstacle-free environment.
+  </p>
+
+  <!-- LEADER VELOCITY -->
+
+  <div class="comparison-block">
+
+    <span class="platform-kicker">01 / LEADER VELOCITY</span>
+
+    <h4>Adaptive velocity control.</h4>
+
+    <figure class="comparison-figure comparison-leader">
+      <img
+        src="../assets/images/khepera/results/leader-comparison.png"
+        alt="Comparison of commanded leader velocities"
+        loading="lazy"
+      />
+      <figcaption>
+        FIG. 20 / COMMANDED LINEAR VELOCITY OF THE LEADER
+      </figcaption>
+    </figure>
+
+    <div class="comparison-metrics">
+
+      <div class="comparison-metric">
+        <span class="comparison-label">NON-COOPERATIVE</span>
+        <strong>19.7 <small>s</small></strong>
+        <p>
+          The leader maintains its maximum velocity independently
+          of the followers' tracking errors for most of the experiment.
+        </p>
+      </div>
+
+      <div class="comparison-metric cooperative">
+        <span class="comparison-label">COOPERATIVE</span>
+        <strong>26.2 <small>s</small></strong>
+        <p>
+          The leader repeatedly stops to allow the followers
+          to recover their target positions.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="comparison-note">
+      Approximate navigation times based on the last recorded
+      change in the leader's position.
+    </p>
+
+    <div class="comparison-insight">
+      <span class="platform-kicker">CONTROLLER TUNING</span>
+      <p>
+        Despite testing several combinations of K<sub>e</sub>
+        and K<sub>r</sub>, the commanded velocity remained
+        predominantly saturated at either zero or its maximum value.
+        A satisfactory balance between smooth velocity adaptation
+        and formation tracking could not be achieved.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- FORMATION TRACKING -->
+
+  <div class="comparison-block">
+
+    <span class="platform-kicker">02 / FORMATION TRACKING</span>
+
+    <h4>Tracking the virtual targets.</h4>
+
+    <p class="comparison-intro">
+      Evolution of the distance between each follower
+      and its assigned virtual target.
+    </p>
+
+    <div class="comparison-figures-grid">
+
+      <figure class="comparison-figure">
+        <img
+          src="../assets/images/khepera/results/follower-1-comparison.png"
+          alt="Tracking error of follower 1"
+          loading="lazy"
+        />
+        <figcaption>FIG. 21A / FOLLOWER 01</figcaption>
+      </figure>
+
+      <figure class="comparison-figure">
+        <img
+          src="../assets/images/khepera/results/follower-2-comparison.png"
+          alt="Tracking error of follower 2"
+          loading="lazy"
+        />
+        <figcaption>FIG. 21B / FOLLOWER 02</figcaption>
+      </figure>
+
+    </div>
+
+    <!-- MEAN TRACKING ERRORS -->
+
+
+<div class="comparison-bars">
+
+  <span class="comparison-label">
+    TIME-AVERAGED TRACKING ERROR
+  </span>
+
+  <div class="comparison-bar-group">
+
+    <h5>Follower 01</h5>
+
+    <div class="comparison-bar-row">
+      <span>Non-cooperative</span>
+      <div class="comparison-bar-track">
+        <div class="comparison-bar" style="width: 85.75%"></div>
+      </div>
+      <strong>34.3 cm</strong>
+    </div>
+
+    <div class="comparison-bar-row">
+      <span>Cooperative</span>
+      <div class="comparison-bar-track">
+        <div class="comparison-bar cooperative" style="width: 53.5%"></div>
+      </div>
+      <strong>21.4 cm</strong>
+    </div>
+
+  </div>
+
+  <div class="comparison-bar-group">
+
+    <h5>Follower 02</h5>
+
+    <div class="comparison-bar-row">
+      <span>Non-cooperative</span>
+      <div class="comparison-bar-track">
+        <div class="comparison-bar" style="width: 77.5%"></div>
+      </div>
+      <strong>31.0 cm</strong>
+    </div>
+
+    <div class="comparison-bar-row">
+      <span>Cooperative</span>
+      <div class="comparison-bar-track">
+        <div class="comparison-bar cooperative" style="width: 32.25%"></div>
+      </div>
+      <strong>12.9 cm</strong>
+    </div>
+
+  </div>
+
+  <p class="comparison-note">
+    Time-weighted averages calculated over each follower's
+    active navigation phase, including formation recovery
+    and excluding the final stationary period.
+  </p>
+
+</div>
+
+    <div class="experimental-findings">
+
+    <span class="platform-kicker">
+        03 / EXPERIMENTAL FINDINGS
+    </span>
+
+    <h3 class="comparison-title">
+        Between cohesion and robustness.
+    </h3>
+
+    <p>
+        Cooperative control improves formation tracking
+        at the expense of longer navigation time.
+        However, integrating obstacle avoidance introduces
+        additional challenges in maintaining a stable formation.
+    </p>
+
+    <div class="finding-row">
+        <span class="finding-number">01</span>
+
+        <div class="finding-content">
+            <h4>Mutual obstacle detection.</h4>
+            <p>
+                Robots could perceive neighbouring agents as
+                obstacles, triggering unnecessary avoidance
+                manoeuvres and destabilizing the formation,
+                even after reaching their virtual targets.
+            </p>
+        </div>
+    </div>
+
+    <div class="finding-row">
+        <span class="finding-number">02</span>
+
+        <div class="finding-content">
+            <h4>Infrared sensing limitations.</h4>
+            <p>
+                Limited sensor coverage and blind spots
+                affected obstacle detection, highlighting
+                the limitations of reactive avoidance
+                in a multi-agent environment.
+            </p>
+        </div>
+    </div>
+
+    <div class="finding-row">
+        <span class="finding-number">03</span>
+
+        <div class="finding-content">
+            <h4>Accuracy versus stability.</h4>
+            <p>
+                Positioning tolerances and obstacle avoidance
+                activation conditions were adjusted to mitigate
+                localization uncertainties and reduce unwanted
+                corrective movements.
+            </p>
+        </div>
+    </div>
+
+    <div class="finding-note">
+        <span class="platform-kicker">
+            METHODOLOGICAL NOTE
+        </span>
+        <p>
+            Thus quantitative comparisons were restricted to
+            obstacle-free experiments due to differences
+            in obstacle configurations. Differences in initial
+            conditions and controller settings also limit
+            the generalization of these results.
+        </p>
+    </div>
+
+</div>
+
+  </div>
+
+</div>
+
+          </div>
         </div>
       </section>
 
       <!-- ========================================
-           06 — CONCLUSION
+           05 — CONCLUSION
       ========================================= -->
 
       <section class="editorial-section" id="conclusion">
         <div class="editorial-index">
-          <span>06.</span>
+          <span>05.</span>
           <p>CONCLUSION</p>
         </div>
 
         <div class="editorial-content">
-          <h2>Lessons from the laboratory.</h2>
+          <div class="lab-conclusion">
+
+    <div class="lab-composition">
+
+        <svg
+            class="lab-streamlines"
+            viewBox="0 0 1000 650"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+        >
+            <g fill="none" stroke="currentColor" stroke-width="0.9">
+                <path d="M-50 180 C350 80 40 400 530 350 S850 510 1050 490"/>
+                <path d="M-50 195 C360 95 60 410 540 365 S860 525 1050 505"/>
+                <path d="M-50 210 C370 110 80 420 550 380 S870 540 1050 520"/>
+                <path d="M-50 225 C380 125 100 430 560 395 S880 555 1050 535"/>
+                <path d="M-50 240 C390 140 120 440 570 410 S890 570 1050 550"/>
+                <path d="M-50 255 C400 155 140 450 580 425 S900 585 1050 565"/>
+                <path d="M-50 270 C410 170 160 460 590 440 S910 600 1050 580"/>
+                <path d="M-50 285 C420 185 180 470 600 455 S920 615 1050 595"/>
+                <path d="M-50 300 C430 200 200 480 610 470 S930 630 1050 610"/>
+                <path d="M-50 315 C440 215 220 490 620 485 S940 645 1050 625"/>
+                <path d="M-50 330 C450 230 240 500 630 500 S950 660 1050 640"/>
+            </g>
+        </svg>
+
+        <h3 class="lab-title">
+            Lessons<br>
+            from the lab.
+        </h3>
+
+        <p class="lab-reflection">
+            Working with physical robots revealed the gap
+            between theoretical control laws and real-world
+            behaviour. Sensor limitations, localization
+            uncertainties and interactions between agents
+            became integral parts of the control problem.
+        </p>
+
+        <div class="lab-node lab-node-one">
+            <div class="lab-node-marker">
+                <span>01</span>
+            </div>
+
+            <div class="lab-keywords">
+                <span>Control theory</span>
+                <span>Multi-agent systems</span>
+            </div>
+        </div>
+
+        <div class="lab-node lab-node-two">
+            <div class="lab-node-marker">
+                <span>02</span>
+            </div>
+
+            <div class="lab-keywords">
+                <span>Embedded C</span>
+                <span>TCP/IP communication</span>
+                <span>Mobile robotics</span>
+            </div>
+        </div>
+
+        <div class="lab-node lab-node-three">
+            <div class="lab-node-marker">
+                <span>03</span>
+            </div>
+
+            <div class="lab-keywords">
+                <span>Computer vision</span>
+                <span>Simulation</span>
+                <span>Experimental validation</span>
+            </div>
+        </div>
+
+        <div class="lab-signature">
+            Three robots.<br>
+            <span>One collective motion.</span>
+        </div>
+
+    </div>
+
+    <div class="lab-perspective">
+        <span class="platform-kicker">NEXT FRONTIER</span>
+
+        <p>
+            Towards smoother cooperative velocity adaptation,
+            more robust multi-agent obstacle avoidance and
+            learning-based control strategies.
+        </p>
+    </div>
+
+    <a
+        class="lab-report"
+        href="../assets/documents/report-aallam006.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <div>
+            <span class="platform-kicker">
+                PROJECT DOCUMENTATION / 2025
+            </span>
+
+            <h4>Beyond this page.</h4>
+
+            <span class="lab-report-meta">
+                Full internship report — PDF · French
+            </span>
+        </div>
+
+        <span class="lab-report-arrow">↗</span>
+    </a>
+
+
+
+</div>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
 
-    <footer class="site-footer container">
-      <span>© 2026 AURÉLIEN ALLAM</span>
-      <span>ENGINEERING FIELD NOTES / 001</span>
-    </footer>
+<footer class="site-footer container">
+    <span>© 2026 AURÉLIEN ALLAM</span>
+    <a href="../index.html">All projects ↗</a>
+    <span>ENGINEERING FIELD NOTES / 001</span>
+</footer>
 
     <script src="khepera.js"></script>
   </body>
