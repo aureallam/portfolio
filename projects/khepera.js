@@ -2705,7 +2705,7 @@
   const experiments = {
     "non-coop": {
       title: "Non-cooperative",
-      video: "Non_Coop.mov",
+      video: "Non_Coop.mp4",
       observation:
         "The leader advances independently of the followers’ tracking errors.",
       obstacles: false,
@@ -2718,7 +2718,7 @@
 
     "non-coop-brait": {
       title: "Non-cooperative + Braitenberg",
-      video: "Non_Coop_Brait1.mov",
+      video: "Non_Coop_Brait1.mp4",
       observation:
         "Reactive obstacle avoidance modifies the nominal trajectories while the leader remains independent of the followers’ tracking errors.",
       obstacles: true,
@@ -2731,7 +2731,7 @@
 
     "coop": {
       title: "Cooperative",
-      video: "Coop_0.mov",
+      video: "Coop_0.mp4",
       observation:
         "The leader adjusts its commanded velocity according to the followers’ tracking errors.",
       obstacles: false,
@@ -2744,7 +2744,7 @@
 
     "coop-brait": {
       title: "Cooperative + Braitenberg",
-      video: "Coop_Brait1_1.mov",
+      video: "Coop_Brait1_1.mp4",
       observation:
         "Cooperative velocity control is combined with reactive obstacle avoidance.",
       obstacles: true,

@@ -4043,3 +4043,15 @@ main.project-with-margin {
     font-weight: 600;
     margin: 12px 0 20px;
 }
+
+/* NAVIGATION — EXCLUSIVE HOVER */
+
+.project-navigation:has(a:hover) a:not(:hover) {
+    background: transparent !important;
+    color: var(--muted) !important;
+}
+
+.project-navigation a:hover {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+}
